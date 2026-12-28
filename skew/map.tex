@@ -1,0 +1,64 @@
+\section{A quantitative extension off the support}\label{sec:map}
+Compactness gives an existence argument for lifting a strict
+inequality off a support, as in \cite[Sec.~V]{Singh}. Here a direct
+distance estimate gives a rational coefficient for the lift.
+
+Let $\Pi$ be the orthogonal projector onto $\Ran R_d$, and let $Q$
+be the matrix of $|Y_{22}|^2-\operatorname{Re}(Y_{20}\overline{Y}_{33})$
+on the entire coefficient space. Both matrices are rational. For
+$\Pi$, use a rational column basis $B_0$ and the formula
+$B_0(B_0^*B_0)^{-1}B_0^*$. Put
+\begin{equation}\label{eq:wit}
+ \eta=\frac{1}{4t},\qquad
+ W_d=\Pi Q\Pi+\eta I+1152^2\eta^{-5}(I-\Pi)
+\end{equation}
+with $t$ from \cref{eq:trace}. Then $\tr(W_dR_d)=-1/4$ and
+$W_d$ has exactly one negative eigenvalue, since $Q$ has only one.
+
+\begin{proposition}\label[proposition]{pr:distance}
+Let $\rank Z\le d/2$, $\|Z\|_{\HS}=1$, $\ket Y=\Pi\ket Z$ and
+$w=-q(Y)>0$. Then $\|Y-Z\|_{\HS}\ge w^3/1152$.
+\end{proposition}
+\begin{proof}
+We have $0<w\le1$, $|a|\ge w$ and
+$|ah-c^2|\ge |a|\,|h|-|c|^2\ge w$. Let $D_Y,D_Z$ be the two
+distinguished rows of $Y,Z$. By Cauchy--Binet and the two-minor
+identity,
+\[
+ w\le\sqrt2\,\sigma_1(D_Y)\sigma_2(D_Y)
+                 \le\sqrt2\,\sigma_2(D_Y).
+\]
+If $\epsilon=\|Y-Z\|_{\HS}\ge w/(2\sqrt2)$ the claim holds.
+Otherwise $\sigma_2(D_Z)\ge w/(2\sqrt2)$ by the singular value
+perturbation bound. In the same simultaneous ordering as in
+\cref{sec:even}, set $L=(\text{top rows of }Z)D_Z^+$ with
+the Moore--Penrose inverse. Then $\|L\|_{\mathrm{op}}\le2\sqrt2/w$.
+For $H=Y,Z$ put $E_H=[I,-L]H[I,-L]\T$.
+
+The top residual of $Z$ is orthogonal to the row space of $D_Z$,
+hence $\rank E_Z\le d/2-2$ and $\rank(E_Z-E_Z\T)\le d-4$.
+By the support equations $E_Y-E_Y\T$ has size $d-2$ and smallest
+singular value at least $|a|/64$. This assertion uses only the
+symmetry of the off-diagonal and bottom blocks of $Y$. It holds
+for the same $L$ chosen from $Z$. Consequently
+\[
+ \frac{w}{64}
+  \le\|(E_Y-E_Y\T)-(E_Z-E_Z\T)\|_{\mathrm{op}}
+  \le 2(1+8/w^2)\epsilon \le18\epsilon/w^2 .
+\]
+This gives the stated estimate.
+\end{proof}
+
+If $-q(Y)<\eta$, strict positivity of $W_d$ on $\ket Z$ is
+immediate. Otherwise \cref{pr:distance} makes the penalty in
+\cref{eq:wit} at least $w^6/\eta^5\ge w$. This proves strict
+$d/2$-block positivity. Since $R_d$ is PPT, a matrix of the
+form $P+Q_1^\Gamma$ with $P,Q_1\succeq0$ cannot have negative
+pairing with it. Thus $W_d$ is indecomposable. The associated
+linear map is given explicitly by
+$\Phi_d(E_{ij})_{kl}=(W_d)_{ik,jl}$. The Choi correspondence
+identifies $s$-block positivity with $s$-positivity of this map
+\cite{TH}. It fails $(d/2+1)$-positivity by the displayed
+decomposition of $R_d$. This completes \cref{th:even}. The
+coefficient in \cref{eq:wit} is conservative and is meant for an
+exact argument, with no claim of numerical conditioning.

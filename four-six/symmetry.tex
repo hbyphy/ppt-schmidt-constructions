@@ -1,0 +1,142 @@
+\section{An obstruction for symmetric factorizations}
+One tempting search restricts to real operators fixed by partial
+transpose. The next result rules out this approach, including
+factorizations related to it by certain nonunitary changes.
+
+\begin{theorem}\label{th:parity}
+Let $R=M^\dagger M$ be PPT of rank eight on four by six with
+$M:A\otimes B\to E$ onto, $\dim E=8$. Write
+$M_a b=M(a\otimes b)$. If a nondegenerate symmetric bilinear form
+$G'$ on $E$ satisfies
+\begin{equation}\label{eq:sym}
+        M_a\T G'M_c=M_c\T G'M_a \qquad(a,c\in A),
+\end{equation}
+then $d(R)\le2$. In particular this holds for real $R=R^\Gamma$.
+\end{theorem}
+
+\begin{proof}
+Suppose $d(R)\ge3$. The rows $(w\T M_i)_{i=1}^4$, with
+$M_i=M_{e_i}$ in a fixed basis of $A$, describe the conjugate
+of the range as $w$ varies. For independent $a,c$ one has
+$M_aB+M_cB=E$. Otherwise a nonzero covector killing both images
+would give a nonzero matrix with two independent left null vectors.
+The Bob marginal is invertible since a range inside four by five
+would have dimension at most six \cite{CMW08}. Thus no nonzero
+$b$ satisfies $M_a b=M_c b=0$ for independent $a,c$. Indeed,
+\eqref{eq:swap} would imply $M(A\otimes b)\perp E$.
+
+The points $[a]$ with $\rank M_a<6$ are finite. If there were
+an accumulation point, choose representatives $a+\epsilon_j c_j$
+with $c_j\perp a$ unit, $\epsilon_j>0$ tending to zero, and unit
+kernel vectors $b_j$. Pass to limits $c,b$. Then $M_a b=0$ and
+$M_{c_j}b_j\in M_aB$. It follows that $M_c b\in M_aB$ and
+$M_c b\perp M_aB$ by \eqref{eq:swap}, contradicting the preceding
+paragraph. This finishes the part using positivity.
+
+\paragraph{A parity constraint.}
+By an invertible change on $E$ set $G'=I$, preserving the row span
+and the rank-drop set. For a real $R=R^\Gamma$ a real Gram factor
+already satisfies \eqref{eq:sym} with $G'=I$. Give
+$V=\bigwedge^2 A^*\otimes E$ the nondegenerate symmetric bilinear form
+obtained from wedge product in a chosen volume coordinate and the dot
+product on $E$. Its dimension is 48. Set
+\[
+ m(b)=\sum_{i=1}^4 e^i\otimes M_i b,\qquad
+ L=\spanof\{\alpha\wedge m(b):\alpha\in A^*,\, b\in B\}.
+\]
+Equation \eqref{eq:sym} gives isotropy of $L$. Choose a maximal
+isotropic extension $\widehat L$ of dimension 24. For every line
+$\ell=\C a$ the space
+$T_a=\bigwedge^2\Ann(\ell)\otimes E$ is also maximal isotropic.
+
+The parity of $\dim(\widehat L\cap T_a)$ is constant. To see this,
+at a reference point take hyperbolic bases $e_i,f_i$ with
+$T=\langle e_1,\ldots,e_{24}\rangle$ and
+$\widehat L=\langle e_1,\ldots,e_s,f_{s+1},\ldots,f_{24}\rangle$.
+These follow by pairing the quotients by the common intersection
+perfectly, then completing on the orthogonal complement.
+Nearby maximal isotropics are graphs of skew matrices over $T$.
+Their intersections with $\widehat L$ have dimension the nullity
+of the leading $s$-square skew block, of parity $s$. Now use
+connectedness.
+
+\paragraph{Reduction to a six-square pencil.}
+Choose a projective plane $P\subset\mathbb P(A)$ missing the finite
+rank-drop set. Let $\ell=\mathcal O(-1)$ on $P$, $Q=A/\ell$, and
+let the rank-two bundle $N$ be given by
+\[
+ 0\longrightarrow N\longrightarrow E\otimes\mathcal O
+    \xrightarrow{M_a\T} B^*\otimes\mathcal O(1)\longrightarrow0.
+\]
+Define $W:N\otimes Q\to B^*\otimes\mathcal O$ by
+$W_a(w\otimes[u])=M_u\T w$. It is well defined. We have
+\[
+             L^\perp\cap T_a=\ker W_a\otimes\det Q_a^* .
+\]
+Indeed orthogonality to $\alpha\wedge m(b)$ for all $\alpha,b$
+means wedging with $m(b)$ and contracting on $E$ gives zero for all
+$b$. In coordinates beginning with $a$, the coefficients involving
+the first covector put each $E$ coefficient in $N_a$. The remaining
+coefficient gives $W_a$ under
+$\bigwedge^2 Q_a^*=Q_a\otimes\det Q_a^*$.
+
+A nonzero simple tensor in $\ker W_a$ would kill $M_a$ and $M_u$
+for independent $a,u$. A product-free space in two by three has
+dimension at most two by projective intersection. Hence
+$\widehat L\cap T_a\subseteq L^\perp\cap T_a$ has dimension at most
+two everywhere on $P$.
+
+\paragraph{Odd parity.}
+Here $\widehat L\cap T_a$ is always a line. Untwisting yields a
+line subbundle $\lambda\subset N\otimes Q$ of matrices of rank two
+away from zero. Thus $\lambda\otimes N^*\hookrightarrow Q$ has
+line quotient. Write $h=c_1(\mathcal O(1))$ and
+$c_1(\lambda)=lh$. The tautological sequences give
+$c(N)=1-6h+21h^2$, $c(Q)=1+h+h^2$. Comparing the degree-four
+terms in the product of the Chern classes of subbundle and quotient
+gives
+\[
+    1=21+6l+l^2+(6+2l)(-5-2l),\qquad 3l^2+16l+10=0.
+\]
+The discriminant 136 is not a square.
+
+If $L$ were smaller than a maximal isotropic, it would have
+extensions of both parities. Indeed complete it to one maximal
+isotropic and swap the final hyperbolic pair outside $L$.
+The extensions meet in a 23-plane $J_0$. For any maximal isotropic
+$T$, the image of $T\cap J_0^\perp$ in $J_0^\perp/J_0$ is an
+isotropic line by dimension. It coincides with exactly one of the
+two extension lines. The dimensions of the two intersections with
+$T$ differ by one. Thus some extension would give the impossible
+odd case. It follows that $L=L^\perp=\widehat L$.
+
+\paragraph{Even parity.}
+Now $\dim\ker W_a$ is zero or two. The determinant of $W$ is a
+section of $\mathcal O(16)$ because
+$c_1(N\otimes Q)=3(-6h)+2h=-16h$.
+On every smooth curve where the kernel has dimension two, put
+$J_1=\ker W\subset N\otimes Q$ after pullback. Contraction by
+$\xi\in N^*$ gives a pencil $J_1\to Q$ of rank two at every nonzero
+$\xi$, since otherwise a simple tensor occurs. Taking the wedge
+square gives a bundle map
+\[
+     \Sym^2 N^*\otimes\det J_1\longrightarrow\bigwedge^2 Q .
+\]
+It is an isomorphism on each fiber. Otherwise the image two-planes
+of the pencil have a common nonzero vector $v$ in the three-space
+$Q$ by the pairing with $\bigwedge^2 Q$. Writing the pencil as
+$C+zD$, the unique solution of $(C+zD)u(z)=v$ is entire by local
+two-row inversion and tends to zero at infinity since $D$ has full
+column rank. This contradicts Liouville's theorem. Determinants give
+\[
+          2c_1(Q)=3\big(c_1(N^*)+c_1(J_1)\big).
+\]
+If $\det W$ vanished identically, restriction to a line would give
+$3\mid1$. Otherwise pull back to the normalization of each component
+of its degree-16 plane curve. The equation forces the degree of
+each component to be divisible by three, impossible since the
+degrees with multiplicity sum to 16.
+\end{proof}
+
+This argument excludes the symmetric relation. It does not exclude
+every real operator whose partial transpose differs from itself.

@@ -1,0 +1,76 @@
+\section{A recurrence on seven and more odd levels}\label{sec:odd}
+A forced recurrence can substitute for one level in a second skew
+test. We prove \cref{th:odd} here. Write $d=2h+3$ with $h\ge2$
+and divide the indices into
+\[
+ U=\{0,1\},\quad V_0=\{2,\ldots,h+1\},\quad \{c\}=\{h+2\},
+ \quad J=\{c+1,\ldots,c+h\}.
+\]
+Use the covariance $V$, the cost $q$ and the coordinate $z$ of
+\cref{sec:wr} with $L=2d-1$. Write $p=z/N$. Our columns are
+\begin{equation}\label{eq:odd}
+ X(y)=H(y)+p\left(-E_{cc}+\sum_{s=1}^h E_{c+s,c-s}
+                                     +E_{c+1,c+2}\right).
+\end{equation}
+Here $H(y)_{ij}=y_{i+j}$. At seven levels the four entries of the
+correction are $-E_{44}+E_{53}+E_{62}+E_{56}$. The correction
+has at most $h+1$ nonzero rows. Consequently the ensemble of
+\cref{sec:wr} gives $\SN(R)\le h+3$ for $R=FVF^*$,
+$Fy=\ket{X(y)}$. Each anti-diagonal retains an unmodified entry,
+so the rank is $2d-1$. The corner and residual proof in
+\cref{sec:wr} applies since the correction only uses $y_0,y_2$
+with coefficients $O(1/N)$. In particular $R^\Gamma\succ0$
+and $R^\Gamma\in\Co_2$ for large $N$.
+
+\subsection{Forcing the recurrence}
+Assume that $q(y)<0$ and $\rank X\le h+2$. Then $p\ne0$ and
+the first two rows restricted to the first four columns are
+independent. Set $w_{2c}=y_{2c}-p$ and $w_j=y_j$ otherwise.
+Rewriting the same matrix gives
+\[
+ X=H(w)+p A,\qquad
+ A=\sum_{s=1}^h(E_{c-s,c+s}+2E_{c+s,c-s})+E_{c+1,c+2}.
+\]
+The skew part $A-A\T$ is supported on $V_0\cup J$ and has
+rank $2h$ because the cross block is an invertible reversal matrix.
+Apply \cref{le:skew} with the indices $U\cup\{c\}$ as its lower
+block. These three rows have rank at most two. Thus row $c$ is
+a combination of rows zero and one, giving
+\begin{equation}\label{eq:recodd}
+        w_{c+j}=a w_j+b w_{j+1}\qquad(0\le j<d)
+\end{equation}
+for some complex $a,b$. No leading Hankel minor has been inverted.
+
+\subsection{The second skew test}
+Use monomials as the original bases of the bilinear form $X$.
+Keep degrees below $c$ and replace degree $c+s$ by
+$x^s f(x)$, where $f(x)=x^c-a-bx$ and $0\le s\le h$.
+This is an invertible change in each factor. By \cref{eq:recodd}
+the row and column of $f$ vanish. The Hankel pairing of
+$x^i$ with $x^s f$ vanishes for $0\le i<c$, $1\le s\le h$
+since $i+s\le d-1$. The perturbed pairing, after dropping the
+zero row and column, has the form
+\[
+   \begin{pmatrix}H_c&p P\\2p P\T&D\end{pmatrix},\qquad
+   P_{is}=\mathbf 1_{i=c-s},\qquad 1\le s\le h ,
+\]
+where $H_c$ is the leading Hankel square of order $c$.
+The term on $J$ contributed by the last summand of $A$
+has a single entry $p$ in position $(1,2)$, numbering from one.
+The two cross blocks of $A$ contribute to position $(s,t)$ of
+$D$ the quantity
+\[
+        -3p\left(a\mathbf1_{s+t=c}+b\mathbf1_{s+t=c-1}\right).
+\]
+It is symmetric in $s,t$. Thus $D_{12}-D_{21}=p$.
+
+The first $c$ rows are independent. Indeed, the last $h$ columns
+force the coefficients of rows in $V_0$ to vanish in a dependence,
+and the two rows in $U$ were independent already on the first
+four columns. Multiply the last $h$ rows by $1/2$. The cross blocks
+are now transposes. Applying \cref{le:skew} with the first $c$
+indices as its symmetric block gives rank at least $c+1=h+3$,
+a contradiction. The negative average of $q$ proves the matching
+lower bound, and this excludes separability on the transposed side
+as well. This completes the proof.
+\hfill$\square$

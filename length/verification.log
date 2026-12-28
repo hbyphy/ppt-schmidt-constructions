@@ -1,0 +1,16 @@
+six-rank14
+  rank 14 fourth pivots > 2^-26, residual < 2^-235 conservative squared bits 484
+  real 161 by 196 right inverse norm < 2^101, minimum rounded pivot >= 2^-100
+  imaginary 147 by 196 right inverse norm < 2^101, minimum rounded pivot >= 2^-100
+six-rank11
+  rank 11 fourth pivots > 2^-26, residual < 2^-235 conservative squared bits 485
+  real 110 by 121 right inverse norm < 2^101, minimum rounded pivot >= 2^-190
+  imaginary 99 by 121 right inverse norm < 2^101, minimum rounded pivot >= 2^-190
+six-dyadic
+  rank 14 fourth pivots > 2^-26, residual < 2^-235 conservative squared bits 484
+  real 161 by 196 right inverse norm < 2^101, minimum rounded pivot >= 2^-53
+  imaginary 147 by 196 right inverse norm < 2^101, minimum rounded pivot >= 2^-53
+five-by-five trace 101
+  real 81 by 81 right inverse norm < 2^8, minimum rounded pivot >= 2^-5
+  imaginary 72 by 81 right inverse norm < 2^8, minimum rounded pivot >= 2^-6
+PASS. Shortest ensembles and complex regularity by PROOF.md.

@@ -1,0 +1,147 @@
+\section{A test for Hankel completion in the limit}\label{sec:border}
+We give a finite test for the closed sets in \cref{eq:outside}.
+The test distinguishes two different questions. Can one add a
+Hankel matrix to lower the rank to $j$? Can one do so after
+arbitrarily small perturbations of the data? Only the second
+question leads to a closed condition. A concrete certificate below
+uses just the necessary equations.
+
+Put $\mathcal P_s=\C[x]_{<s}$ and identify it with the binary
+forms of degree $s-1$ by homogenization. A $p$ by $b$ matrix $A$
+is viewed as a bilinear pairing on $\mathcal P_p,\mathcal P_b$,
+where $2\le p\le b$. Denote its Hankel subspace by $\hil$.
+Take $0\le j\le p-2$, $a=p-j$. For $f,g\in\mathcal P_p$ define
+\[
+       D_u(f,g)(x)=\frac{f(x)g(u)-g(x)f(u)}{x-u}.
+\]
+The degrees in $x,u$ are at most $p-2$ each. Introduce alternating
+forms of orders two and three,
+\begin{align}
+ J_v(f,g)&=A(f,vg)-A(g,vf),\qquad v\in\mathcal P_{b-p+1},
+ \label{eq:pair}\\
+ T_{w,u}(f,g,l)&=\sum_{\mathrm{cyc}} A(f,wD_u(g,l)),
+       \qquad w\in\mathcal P_{b-p+2},\quad u\in\C.
+ \label{eq:triple}
+\end{align}
+Testing polynomial coefficients in $u$ suffices. Either family
+is unchanged by adding a Hankel matrix because the corresponding
+sums of polynomial products vanish identically.
+
+\begin{theorem}\label{th:border}
+For $A$ as above, the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A$ is in the Zariski closure of $\hil+\Dcal_j$.
+\item Some $a$-plane $K\subset\mathcal P_p$ annihilates
+\cref{eq:pair,eq:triple} on all tuples from $K$.
+\item For a nonzero binary form $h$ of degree $e\le j$,
+the pairing $A(h\,\cdot,h\,\cdot)$ on
+$\mathcal P_{p-e},\mathcal P_{b-e}$ is a sum of a Hankel pairing
+and a matrix of rank at most $j-e$.
+\item $A$ belongs to the Euclidean closure of $\hil+\Dcal_j$.
+\end{enumerate}
+The set is the entire space precisely when $(p-j)(b-j)\le p+b-1$.
+\end{theorem}
+\begin{proof}
+For an actual completion any $a$-plane of its left kernel gives
+(ii). The incidence in (ii) is algebraic. For example one can
+wedge each alternating form with all complementary forms up
+to degree $a$ and apply these linear tests to the Pl\"ucker vector
+of $K$. Forms of order larger than $a$ impose no condition.
+Projection is closed by projectivity of the Grassmannian.
+This proves (i) implies (ii).
+
+Let $h$ be the homogeneous greatest common divisor of the plane
+in (ii), of degree $e\le p-a=j$. Write $K=h K_0$.
+Put $p_0=p-e$, $b_0=b-e$ and $B=A(h\,\cdot,h\,\cdot)$.
+The pair equations descend directly. The triple equations descend
+because $D_u(hg,hl)=h(x)h(u)D_u(g,l)$ and $h(u)$ is nonzero for
+generic $u$. The equations allow any projective coordinate on the
+line. In homogeneous coordinates the denominator $x-u$ is the
+two-vector determinant, changed only by a constant under a joint
+invertible linear substitution. The families of multipliers are the
+full binary form spaces of their degrees.
+
+The forms in $K_0$ have no common projective zero. Choose $f,g$
+there with no common zero. In fact after choosing nonzero $f$,
+each of its finitely many roots excludes one proper hyperplane
+for $g$. We can also arrange that $f$ has $p_0-1$ distinct finite
+roots by taking a generic member of this pencil. Indeed a repeated
+root would be a critical point of the nonconstant rational map
+of the pencil, which has only finitely many critical values in
+characteristic zero. Consider
+\[
+  (v,w)\longmapsto fv+gw,\qquad
+  \mathcal P_{b_0}^2\longrightarrow\mathcal P_{p_0+b_0-1}.
+\]
+Its kernel consists of $(gu,-fu)$ for $u\in\mathcal P_{b_0-p_0+1}$
+by coprimality, so it is surjective by dimension. The pair equations
+give a well-defined functional $\ell(fv+gw)=B(f,v)+B(g,w)$.
+Subtract the Hankel pairing of $\ell$ from $B$ to obtain $B'$.
+It annihilates $f,g$ on the left.
+
+For each $l\in K_0$, the triple equations now give
+$B'(l,D_u(f,g))=0$. At the roots of $f$ these divided differences
+are nonzero multiples of $f(x)/(x-u)$, a basis of
+$\mathcal P_{p_0-1}$ by evaluation at the roots. The pair
+equations add all $x^t f$ for $0\le t\le b_0-p_0$.
+This spans $\mathcal P_{b_0}$, so $\rank B'\le p_0-a=j-e$.
+This proves (iii).
+
+To deduce (iv), subtract a Hankel pairing extending the one in
+(iii). Such an extension exists by first defining its linear
+functional on the subspace of products divisible by $h^2$.
+If $e=0$ we are done. Otherwise choose a chart with no root of $h$
+at infinity. There is a rank-$e$ Hankel pairing $H$ with radicals
+$h\mathcal P_{p-e}$ and $h\mathcal P_{b-e}$. Take the coefficient
+of $x^{e-1}$ in the product modulo the monic multiple of $h$.
+This is nondegenerate on remainders since a nonzero remainder
+of degree $i$ pairs nontrivially with $x^{e-1-i}$.
+In bases adapted to both radicals the result of adding $tH$ has
+block form
+\[
+       \begin{pmatrix}C+tH_0&D\\E&F\end{pmatrix},
+       \qquad H_0\text{ invertible},\quad \rank F\le j-e .
+\]
+Adding $E(C+tH_0)^{-1}D$ to $F$ gives rank at most $j$ by
+the Schur complement. This change tends to zero, proving (iv).
+The implication (iv) to (i) is immediate.
+
+Finally, if $(p-j)(b-j)>p+b-1$, dimension gives a proper closed set.
+In the reverse inequality take left and right kernels of dimensions
+$p-j,b-j$ whose pairwise products are independent by
+\cref{le:maximal}. At a rank-$j$ matrix with those kernels, the
+normal coordinates to $\Dcal_j$ are the restrictions of a variation
+to the two kernels, by the block Schur complement. Hankel variations
+fill these coordinates by product independence. Addition therefore
+has surjective derivative and the image contains a Euclidean open
+set. Its Zariski closure is the full matrix space.
+\end{proof}
+
+\begin{lemma}\label[lemma]{le:maximal}
+For $1\le a\le p$, $1\le c\le b$, generic lists of $a$ forms in
+$\mathcal P_p$ and $c$ in $\mathcal P_b$ have products spanning
+dimension $\min(ac,p+b-1)$.
+\end{lemma}
+\begin{proof}
+Assume $p\le b$ by exchange. On the open set of two independent
+lists, a nonzero relation matrix has rank $s\ge2$. Fix a projective
+relation. After invertible basis changes the equation is
+$\sum_{i=1}^s f_i g_i=0$. If the first $s$ forms $f_i$ have
+homogeneous greatest common divisor of degree $e$, this costs at
+least $(s-1)e$ dimensions, allowing $e$ parameters for the common
+divisor and $s(p-e)$ coefficients. The map from the $g_i$ to
+their sum of products has rank $p+b-1-e$. After dividing by
+the common factor, two coprime linear combinations suffice by the
+same kernel computation as above. Thus the total codimension for
+the fixed relation is at least $p+b-1+(s-2)e$.
+Allowing the projective relation adds at most $ac-1$ parameters.
+If $ac\le p+b-1$, the incidence fails to dominate. If $ac>p+b-1$,
+it dominates and the generic projective fiber has dimension at most
+$ac-1-(p+b-1)$. This is the dimension already forced by linear
+algebra. Both cases give the assertion.
+\end{proof}
+
+In particular, once $(p-j)(b-j)\le p+b-1$ there is no stable
+obstruction by a fixed translation of the Hankel space. The proof
+for seven levels exploits identities in the actual completion
+equations. Those identities need not survive taking this closure.

@@ -1,0 +1,200 @@
+\input{preamble}
+\newcommand{\projM}[1]{P_{#1}}
+\newcommand{\pr}[1]{\left|#1\right\rangle\!\left\langle#1\right|}
+\newcommand{\Obs}{\mathsf{S}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\Co}{\mathcal C}
+\newcommand{\sw}{\mathsf{F}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\vect}{\operatorname{vec}}
+\begin{document}
+\begingroup
+\centering
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont
+Schmidt numbers of PPT states\\[.15em]and their partial transposes\par}
+\vspace{.6em}
+{\sffamily\small\color{accent}Research draft for verification\quad\textbar\quad 28 December 2026\par}
+\endgroup
+\vspace{.8em}
+\begin{quote}\small
+\noindent\textbf{Abstract.}
+We construct a rational state on $\C^6\otimes\C^6$ with Schmidt
+number four and positive definite partial transpose of Schmidt number
+two. Its rank eleven is minimal under the transpose condition.
+The three six-level examples admit shortest ensembles of real
+Schmidt rank four. We prove local stability of optimal length,
+even for perturbations increasing the operator rank.
+Two overlapping symmetric completions force a quadratic inequality
+on every possible rank-three decomposition. A Wronskian identity
+and a nonnegative sextic give the pair $(m-1,2)$ on $m$ by $2m-4$
+for every $m\ge4$. A different argument realizes $(k,2)$ when
+$(m-k+1)(n-k+1)\ge m+n-4$ for $m,n\ge4$ and $3\le k\le\min(m,n)$, including $(7,2)$
+on ten levels. A recurrence gives $(5,2)$ on seven levels.
+We also characterize when the entire range can
+avoid Schmidt ranks below $k$ under the strict transpose condition.
+\end{quote}
+
+\section{Results and context}
+Identify $\C^m\otimes\C^n$ with complex coefficient matrices by
+$\ket{X}=\sum_{ij}X_{ij}\ket{i}\otimes\ket{j}$, and put
+$P_X=\proj{X}$. Indices start at zero. The cone $\Co_k$ consists
+of the finite sums of $P_X$ with $\rank X\le k$. The smallest such
+$k$ for a nonzero positive operator $R$ is its Schmidt number
+$\SN(R)$ \cite{TH}. This convention absorbs positive weights into
+columns, and allows us to defer normalization until the end. Write
+$\Gamma$ for partial transpose on the second factor. A positive
+operator is PPT if $R^\Gamma$ is positive semidefinite. Denote the
+maximum Schmidt number of PPT states in $m$ by $n$ by
+$M_{\ppt}(m,n)$.
+
+\begin{theorem}\label{th:six}
+For each $s\in\{11,14\}$ there is a real rational state $\rho$ on
+$\C^6\otimes\C^6$ with
+\[
+ (\rank\rho,\rank\rho^\Gamma)=(s,36),\qquad
+ (\SN(\rho),\SN(\rho^\Gamma))=(4,2).
+\]
+In particular $M_{\ppt}(6,6)\ge4$.
+\end{theorem}
+The rank-eleven example has a short proof by diagonal scaling.
+The first rank-fourteen example provides an independent moment obstruction
+and admits a decomposition of length 23. The second uses an integer
+numerator of trace $2^{17}$. Signed fourth minors give global witnesses
+for all three states. An analytic construction
+of rank nineteen arises by taking $d=6$ below.
+
+\begin{theorem}\label{th:wr}
+For every $m\ge4$ and $n=2m-4$ there is a real rational state on
+$\C^m\otimes\C^n$ with ranks $(m+n-1,mn)$ and Schmidt numbers
+$(m-1,2)$ for the state and its partial transpose, respectively.
+\end{theorem}
+In particular $M_{\ppt}(5,6)\ge4$ and $M_{\ppt}(6,8)\ge5$.
+The lower bound $m-1$ extends to larger second dimensions by
+embedding. Johnston and Lovitz \cite[Corollary 3]{JL} obtain the
+same lower bound starting at $3m-4$.
+
+\begin{theorem}\label{th:pivot}
+Let $m,n\ge4$, $3\le k\le\min(m,n)$. If
+\[
+          (m-k+1)(n-k+1)\ge m+n-4 ,
+\]
+then there is a real rational state with ranks $(m+n-1,mn)$
+and Schmidt numbers $(k,2)$.
+\end{theorem}
+Thus $M_{\ppt}(d,d)\ge d-\lfloor\sqrt{2d-5}\rfloor$ for $d\ge4$.
+For example the pairs at dimensions nine, ten and thirteen are
+$(6,2)$, $(7,2)$ and $(9,2)$. In the first two cases the range
+necessarily contains some vectors of rank below the achieved
+Schmidt number.
+
+\begin{theorem}\label{th:even}
+For every even $d\ge4$ there is an explicit real rational PPT state
+$\rho_d$ on $\C^d\otimes\C^d$ with $\rho_d^\Gamma\succ0$ and
+\[
+             (\SN(\rho_d),\SN(\rho_d^\Gamma))=(d/2+1,2).
+\]
+There is a rational Hermitian matrix with one negative eigenvalue
+that is strictly positive on all nonzero vectors of Schmidt rank at
+most $d/2$ and detects $\rho_d$.
+\end{theorem}
+
+\begin{theorem}\label{th:odd}
+For every odd $d\ge7$ there is a real rational PPT state with
+ranks $(2d-1,d^2)$ and Schmidt numbers $((d+3)/2,2)$. In
+particular $M_{\ppt}(7,7)\ge5$.
+\end{theorem}
+
+QingyunQian \cite{Qian} previously established the six-level lower
+bound four by a rank-fourteen shifted construction. The two overlapping
+completions in our first rank-fourteen example use the same mechanism.
+Konstantin \cite[Prop.~A.1]{Konstantin} gives a rank-seven
+Hankel perturbation on four levels with Schmidt number three
+and positive definite partial transpose.
+
+Krebs and Gachechiladze \cite{KG} give states with Schmidt numbers
+three, four and five on $4$ by $5$, $7$ by $7$ and $9$ by $9$.
+Singh \cite{Singh} constructs a two-ququart PPT state of Schmidt
+number three. The upper bound in that dimension is also three
+\cite{Lee,DRS}. We use Singh's two-row support and a symmetric
+completion argument. In \cref{th:six} the row band participates
+in two different, overlapping completions. In \cref{th:even} a
+single larger skew part is enough. The latter result also gives
+examples beyond the $d/2-1$ threshold for indecomposability in the
+specific symplectic-covariant family in \cite[Theorem 1.2]{Park}.
+We do not impose that covariance.
+
+Johnston and Lovitz \cite[Corollary 2]{JL} obtain the lower bound
+$d-\lfloor\sqrt{2d-1}\rfloor$ on the square maximum. The comparison
+is as follows.
+\[
+\begin{array}{c|rrrrrr}
+d&4&6&8&10&12&14\\\hline
+\text{Johnston--Lovitz bound}&2&3&5&6&8&9\\
+\text{Schmidt number in \cref{th:even}}&3&4&5&6&7&8
+\end{array}
+\]
+For this particular even family the improvement of interest is at
+six. At four the value is
+known, at eight and ten the bounds agree, and in even dimensions
+from twelve onwards the Johnston--Lovitz bound is stronger.
+\Cref{th:pivot} gives a refined square bound,
+improving that formula by one when one of $2d-4,\ldots,2d-1$ is
+a square. \Cref{th:odd} improves the bound in \cref{th:pivot}
+at seven levels. Neither the six-level maximum nor the possibility of
+Schmidt number four in $4$ by $5$ or $5$ by $5$ follows from these
+constructions.
+
+The asymmetry of Schmidt numbers under partial transpose was studied
+in \cite{CYT,HLLMH}. Park \cite[Corollary 4.5]{Park} realizes the
+difference $d/2-2$ in the symplectic setting. \Cref{th:even} realizes
+$d/2-1$ without that symmetry. For larger $d$ we study the stronger
+requirement that the \emph{entire range} avoid low Schmidt ranks,
+as in \cite[Sec.~IV]{SA}.
+
+\begin{theorem}\label{th:jl}
+For $2\le k\le\min(m,n)$ a rank-$s$ state $\rho$ on
+$\C^m\otimes\C^n$ with $\rho^\Gamma\succ0$ and every nonzero
+range vector of Schmidt rank at least $k$ exists if and only if
+\begin{equation}\label{eq:dimension}
+             m+n-1\le s\le (m-k+1)(n-k+1).
+\end{equation}
+In this range, one can take $\rho$ real rational with exact Schmidt
+numbers $(k,2)$ and minimum nonzero Schmidt rank $k$ in its range.
+\end{theorem}
+This stronger support condition by itself gives
+\[
+ M_{\ppt}(d,d)\ge d-\lfloor\sqrt{2d-2}\rfloor,\qquad
+ M_{\ppt}(n,3n-5)\ge n-1\quad(n\ge3).
+\]
+The second bound follows by taking $k=n-1$ in \cref{eq:dimension}.
+The first adds one to the formula of \cite[Corollary 2]{JL}
+when $2d-1$ is a square, including $d=5,13,25,41$. At five the
+value three was already achieved by other constructions.
+The rank-eleven state of \cref{th:six} has product vectors in
+its range. The dimension test for the stronger support requirement
+would forbid $k=4$ on six levels since $11>9$.
+
+We first prove \cref{th:six}. The proofs of
+\cref{th:wr,th:pivot,th:even,th:odd,th:jl}
+are independent of its finite certificate. All lower bounds refer to
+arbitrary complex ensembles. Transpose in the rank arguments means
+ordinary transpose, denoted by $\mathsf T$. The adjoint $*$ enters
+in the covariance and positivity arguments.
+
+\input{minimum}
+\input{nested}
+\input{dyadic}
+\input{quartic}
+\input{length}
+\input{wronskian}
+\input{pivotal}
+\input{border}
+\input{ten}
+\input{even}
+\input{map}
+\input{odd}
+\input{gap}
+\input{checks}
+\clearpage
+\printbibliography
+\end{document}

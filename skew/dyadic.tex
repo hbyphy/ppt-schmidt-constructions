@@ -1,0 +1,114 @@
+\section{A small integer example and a global witness}\label{sec:dyadic}
+The following alternative rank-fourteen state uses a single
+positive scaling, a denominator $2^{17}$ and an elementary witness
+on the full space. In the coordinates
+$y=(t,u,f,g,v,a,i,b,c,d,e,j,l,r)\T$ let $Fy=\ket{X(y)}$ with
+\[
+ X(y)=\begin{pmatrix}
+ t&u+a/5&f&g&a&b\\
+ u&v&g-a/5&i&b&c\\
+ f&g-a/5&a&b&c&d\\
+ g&i&b&c&d&e\\
+ a&b&c&d&j&l\\
+ b&c&d&e&l&r
+ \end{pmatrix}.
+\]
+Define
+\begin{align*}
+ p&=(49152,2480,500,20,16000,25,80,5,4,20,200,5000,2480,49152),\\
+ V&=\diag(p)+5(E_{ae}+E_{ea}),\qquad W=FVF^*,\qquad \rho=2^{-17}W .
+\end{align*}
+The covariance is positive definite. The map $F$ is injective.
+Direct multiplication gives an integral $W$ of trace $2^{17}$.
+For $G=W^\Gamma$ let $C$ have the same diagonal and off-diagonal
+entries $-|G_{ij}|$. In product order the following are the scaling
+vector $d_0$ and its image $Cd_0$, respectively, reshaped as squares:
+\[
+\begin{pmatrix}
+1&1&10&8&5&29\\1&2&26&15&30&23\\10&26&73&56&173&23\\
+8&15&56&197&25&18\\5&30&173&25&2&1\\29&23&23&18&1&1
+\end{pmatrix},\quad
+\begin{pmatrix}
+3547&440&3&17&5&5\\490&12203&52&40&8&11\\135&1&10&2&2&5\\
+40&11&2&3&1&30\\10&3&2&1&3253&1211\\20&3&5&30&1211&3319
+\end{pmatrix}.
+\]
+The scaling argument in \cref{sec:min} proves $G\succ0$ and
+$G\in\Co_2$. The same two completions as in \cref{sec:min} apply
+with $N=5$. They used neither the three diagonal relations on
+$v,i,j$ nor the value of $N$. Thus
+$q(y)=|c|^2-\operatorname{Re}(a\bar e)$ is nonnegative at rank
+at most three, but its sum on every decomposition of $W$ is $4-5=-1$.
+
+\paragraph{Upper ensemble.}
+For each eighth root of unity $\zeta$ and both signs $s=\pm1$
+take the column of weight $1/4$ specified by
+\[
+ a=1,\quad c=\zeta,\quad e=\tfrac54(1+s\mathrm i),\quad
+ f=\zeta^{-1},\quad t=\zeta^{-2},\quad j=\zeta^2,\quad r=e^2/\zeta .
+\]
+The other entries are zero. Deleting row and column 1 leaves two
+rank-one blocks on $0,2,4$ and $3,5$. Phase averaging leaves only
+the cross terms $a,e$ and $f,r$. The sign average kills the latter.
+The first is 5. The variances used at $t,f,a,c,j$ are each 4, and
+at $e,r$ are $25/2,625/16$.
+For each fourth root $\omega$ take weight $5/4$ on the column
+with $b=1,\ d=\omega,\ g=\omega^{-1},\ l=\omega^2$.
+The two off-diagonal parity blocks have last row $\omega$ times the
+middle row. These four columns use variance five on each of their
+coordinates. This exhausts $b,c$. Assign the remaining diagonal
+weights to the individual coordinates of ranks
+$1,2,2,4,1,4,2,4,2,1,2,1$ in order. This gives the pair $(4,2)$.
+
+\subsection{Extending the support test to the full space}
+We supply a global witness with rational entries. Its coefficients
+are chosen to simplify the estimate, at the expense of conditioning.
+Let $\|\cdot\|$ denote the operator norm on matrices.
+
+\begin{lemma}\label[lemma]{le:close}
+Suppose $X_0=\left(\begin{smallmatrix} T&Z\T\\ Z&H\end{smallmatrix}\right)$
+has norm at most one, $H=H\T$, and $T$ is two by two.
+For $1\le k\le\dim H$, write
+$\epsilon=\sigma_{k+1}(X_0)$ and $s=\sigma_k([Z\ H])$ in decreasing
+order, starting at one. Then
+\[
+                  |T_{01}-T_{10}|s^2\le18\epsilon.
+\]
+\end{lemma}
+\begin{proof}
+If $s\le2\epsilon$, use $s\le1$ and $|T_{01}-T_{10}|\le2$.
+Otherwise truncate the singular value decomposition at rank $k$.
+The bottom rows of the truncation have rank $k$ and $k$th singular
+value above $s/2$. The top rows are combinations of the bottom rows
+with coefficient matrix $L$ of norm at most $2/s$ by the pseudoinverse.
+For the original matrix, both $T-LZ$ and $Z\T-LH$ have norm at most
+$\epsilon(1+2/s)$. It follows that
+$\|T-LHL\T\|\le\epsilon(1+2/s)^2$. Compare the two off-diagonal
+entries.
+\end{proof}
+
+Let $Q$ represent $q$, put $D=(F^*F)^{-1}F^*$, $P=FD$ and set
+\begin{equation}\label{eq:global}
+             \mathcal W=D^*QD+2^{-18}I+2^{300}(I-P).
+\end{equation}
+For any unit ket $x$ of Schmidt rank at most three let
+$y=Dx$ and $\delta=\|(I-P)x\|$. Then $\|X(y)\|_{\HS}\le1$
+and $\sigma_4(X(y))\le\delta$. Write $s_3$ for the third singular
+value of its bottom four rows, and $s_2$ for the second singular
+value of their bottom left $2\times4$ band. The inner four-square
+block has third singular value at most $s_3$ by compression.
+Applying \cref{le:close} twice gives
+\[
+ |a|s_3^2\le90\delta,\qquad |a|s_2^2\le90s_3,\qquad
+                       |a|^3s_2^4\le90^3\delta.
+\]
+If $h=-q(y)>0$ then $h\le |a|$ since $|e|\le1$. Also
+$h\le|ae|-|c|^2\le|ae-c^2|\le2s_2$, by expressing the polynomial as
+the sum of two band minors. Thus $h^7\le16\cdot90^3\delta$.
+If $\delta\le2^{-150}$ we have $h<2^{-18}$. Otherwise the penalty
+in \cref{eq:global} exceeds one. This proves strict 3-block
+positivity. Yet $\tr(\mathcal W\rho)=-2^{-18}$. The first term
+has one negative eigenvalue by congruence on the support and
+the other terms are positive. There is therefore exactly one
+negative eigenvalue. Detection of a PPT state implies
+indecomposability.

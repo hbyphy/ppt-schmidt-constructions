@@ -1,0 +1,12 @@
+Real factors and conjugation closure, 8 fixed pairs PASS
+X adjoint (24, 8) integer checks PASS preconditioner norm < 3 residual (millionths) < 9
+Y adjoint (24, 8) integer checks PASS preconditioner norm < 3 residual (millionths) < 10
+Gram mismatch below 2^-45 in Frobenius norm
+112 product charts, norms and residuals PASS
+product Gram (56, 56) integer checks PASS preconditioner norm < 10 residual (millionths) < 71
+augmented derivative transpose (824, 576) integer checks PASS preconditioner norm < 28 residual (millionths) < 550
+X uniqueness (193, 64) integer checks PASS preconditioner norm < 23 residual (millionths) < 58
+Y uniqueness (193, 64) integer checks PASS preconditioner norm < 22 residual (millionths) < 59
+X quintic minors (2880, 792) integer checks PASS preconditioner norm < 89 residual (millionths) < 803
+Y quintic minors (2880, 792) integer checks PASS preconditioner norm < 86 residual (millionths) < 796
+PASS. All finite inequalities in PROOF.md hold.

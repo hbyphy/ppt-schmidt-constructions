@@ -1,0 +1,127 @@
+\section{A second six-level state of rank fourteen}\label{sec:six}
+For scalars $a,b,c$ write $S(a,b,c)=\left(\begin{smallmatrix}
+a&b\\b&c\end{smallmatrix}\right)$. Set
+$J=E_{01}-E_{10}$, $\delta=1/1000$ and introduce the fourteen
+coordinates
+$v=(y_0,\ldots,y_4,f,g,i,j,l,m,n,p,u)\T$. Define
+\begin{align*}
+ z&=y_1+3y_3,& B&=S(y_0,y_1,y_2),& C&=S(y_2,y_3,y_4),\\
+ A&=S(f,g,i)+\delta zJ,& D&=S(j,l,m),& T&=S(n,p,u)+\delta zJ,\\
+ X(v)&=\begin{pmatrix}T&A\T&B\\A&B&C\\B&C&D\end{pmatrix},
+ & Fv&=\ket{X(v)},& K&=\diag(2,1,2).
+\end{align*}
+With $H=\diag(10/9,1,1,9,730/9)$ put
+\begin{equation}\label{eq:nest}
+ V=H\oplus10^3 K\oplus10^5 K\oplus10^{10}K,\qquad R=FVF^* .
+\end{equation}
+The Hankel band $[B\ C]$, $H$, $z$ and the inner skew completion
+come from \cite[Eqs.~(8)--(25)]{Singh}. The use of the symmetric
+lower-right four-square block for a second completion is crucial.
+All coordinates are recoverable, so $F$ has full column rank.
+The matrix $R$ is positive of rank fourteen. Its primitive integer
+numerator is $W=4500000\,R$ and $\tr W=270002754956502214$.
+
+\subsection{Two rank tests on a common support}
+In any positive decomposition $R=\sum_\nu P_{X_\nu}$ all $\ket{X_\nu}$
+are orthogonal to $\ker R$, by evaluating the sum on each kernel
+vector. Thus $X_\nu=X(v_\nu)$. Applying a left inverse of $F$
+gives $\sum_\nu v_\nu v_\nu^*=V$.
+
+\begin{lemma}\label[lemma]{le:nest}
+If $\rank X(v)\le3$ and $z\ne0$, then $\rank[B\ C]\le1$.
+\end{lemma}
+\begin{proof}
+Let $Z=\binom AB$ and $H_0=\left(\begin{smallmatrix}B&C\\C&D\end{smallmatrix}\right)$.
+If the last four rows $[Z\ H_0]$ have rank three, the top two
+rows are combinations of them. Write $[T\ Z\T]=L[Z\ H_0]$.
+Then $T=LH_0 L\T$ is symmetric, contradicting $z\ne0$.
+
+The last four rows therefore have rank at most two. Restrict them
+to the first four columns. If $[B\ C]$ has rank two, there is an
+$L'$ with $[A\ B]=L'[B\ C]$. It follows that $A=L'C(L')\T$
+is symmetric, again a contradiction.
+\end{proof}
+
+Set $G=y_0+6y_2+9y_4$. The successive minors of the two-row band
+give $y_0y_2=y_1^2$, $y_1y_3=y_2^2$, $y_2y_4=y_3^2$ when its rank
+is at most one. Hence $z^2=y_2G$ in that case. By \cref{le:nest},
+every column of rank at most three satisfies $|z|^2\le |y_2|\,|G|$,
+including the case $z=0$. A decomposition entirely of such columns
+would satisfy
+\[
+       \left(\sum_\nu|z_\nu|^2\right)^2
+       \le\left(\sum_\nu|y_{2,\nu}|^2\right)
+             \left(\sum_\nu|G_\nu|^2\right).
+\]
+But the three sums are determined by $H$ and equal $82,1,59464/9$.
+The contradiction is strict since
+\begin{equation}\label{eq:gap}
+                       82^2-59464/9=1052/9>0 .
+\end{equation}
+This establishes $\SN(R)\ge4$ without using a numerical dual
+witness. The difference in \cref{eq:gap} is on the unnormalized
+scale of \cref{eq:nest}.
+
+\subsection{A matching decomposition}
+Let $\omega$ range over the four fourth roots of unity, let
+$s=\pm1$ and put $\alpha=3\omega$. Take the following weighted
+columns in the coordinates of $V$. Unspecified entries vanish.
+\[
+\begin{array}{c|l|c}
+\text{weight per column}&\text{nonzero coordinates}&\text{count}\\\hline
+1/8 & y_1=1,\quad y_3=\alpha,\quad g=\alpha^{-1}+s\delta(1+3\alpha),
+                 \quad l=\alpha^2&8\\
+1/4 & y_2=1,\quad m=\omega,\quad u=\bar\omega &4
+\end{array}
+\]
+In the first row of the table, order matrix indices by parity.
+The two off-diagonal blocks of $X(v)$ have the form
+\[
+ \begin{pmatrix}
+   \pm\delta z&g\mp\delta z&1\\
+   g\pm\delta z&1&\alpha\\
+   1&\alpha&\alpha^2
+ \end{pmatrix}.
+\]
+One of $g\pm\delta z$ equals $\alpha^{-1}$, so each determinant
+is zero. The parity-diagonal blocks vanish. In the second row of
+the table the two parity-diagonal blocks have rank two each, and
+the off-diagonal blocks vanish. All twelve matrices have rank at
+most four.
+
+The averages over $\omega$ and $s$ kill the cross terms in $V$.
+The variances of $y_1,y_2,y_3$ have been used up. The variances of
+$g,l,m,u$ have decreased by $1/9+82\delta^2,81,1,1$ respectively.
+Take the eleven remaining positive diagonal entries as weights of
+their coordinate columns. The corresponding ranks are
+$3,2,2,4,2,1,2,1,1,2,1$ in coordinate order with zero weights
+omitted. This proves $\SN(R)=4$.
+
+\subsection{A finite certificate for the transpose}
+We recall the scaling observation from \cref{sec:min}.
+Let $L$ be real symmetric in a product basis. If there are $d_i>0$
+with $L_{ii}d_i>\sum_{j\ne i}|L_{ij}|d_j$, then $L\succ0$ and
+$L\in\Co_2$. Indeed, scale both sides of the matrix by $\diag(d)$.
+For each off-diagonal entry $b$ above the diagonal, remove the
+projector of $e_i+\operatorname{sgn}(b)e_j$ with weight $|b|$.
+The remainder is a strictly positive diagonal. Undoing the scaling
+preserves the two-coordinate support of each column.
+
+The file \texttt{six-rank14/pt-ensemble.json} specifies rational
+$w_s>0$, rational real $6$ by $6$ matrices $Y_s$, and positive
+integers $d_i$. The exact finite checks are
+\begin{align*}
+ &\rank Y_s\le2\quad(1\le s\le642),\qquad
+ L=W^\Gamma-\sum_{s=1}^{642}w_sP_{Y_s},\\
+ &L_{ii}>0,\qquad
+ \min_i\frac{L_{ii}d_i-\sum_{j\ne i}|L_{ij}|d_j}{L_{ii}d_i}
+                 >\frac{135151}{10^{10}} .
+\end{align*}
+The integer matrix $W$ is specified by \cref{eq:nest}. The file
+\texttt{verify.py} checks these rational inequalities, recomputes
+both ranks by integer elimination, and checks the lower moments
+and the full 23-term identity. It can be run with the Python standard
+library alone. This proves $W^\Gamma\succ0$ and $W^\Gamma\in\Co_2$.
+Separability is preserved in both directions by partial transpose,
+so $\SN(W^\Gamma)=2$. Dividing by the trace completes the proof
+of \cref{th:six}.

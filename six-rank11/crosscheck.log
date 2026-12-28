@@ -1,0 +1,5 @@
+Input arrays and both exact positive pivot counts: PASS
+Both symmetry patterns and negative expectation -64 on W: PASS
+Independent positive diagonal scaling on the transpose: PASS
+Direct physical ensemble: ranks [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 2, 3, 4, 3, 2, 1]
+PASS. Birank (11,36) and Schmidt numbers (4,2).

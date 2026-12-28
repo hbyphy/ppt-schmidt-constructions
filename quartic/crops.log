@@ -1,0 +1,5 @@
+Exceptional divisors and the pole test passed.
+Top-only test (1, 0, 1, 0, 1) -(8*z - 49)/448 -8*z/7
+Top-only test (0, 1, 1, 0, 2) 7*(4*z**2 - 48*z - 51)/240 (2*z + 3)/3
+All band covariance tests passed.
+Six exact rank-four completions passed, including complex and exceptional directions.

@@ -1,0 +1,130 @@
+\section{Passing the support dimension bound}\label{sec:pivotal}
+The role of the sextic can be separated from the Wronskian.
+It forces a nonsingular Hankel pivot of order at least two on any
+column with negative cost. Removing a pivot of order $t$ lowers the
+dimension of the Hankel space by $2t$, without changing the
+codimension of the relevant determinantal variety.
+
+\begin{lemma}\label[lemma]{le:coset}
+Let $U$ be a complex matrix subspace of $M_{p,q}$ and $\Dcal_j$
+the variety of matrices of rank at most $j$. If
+$\dim U<(p-j)(q-j)$, then some real rational matrix of rank $j+1$
+lies outside $Z=\overline{U+\Dcal_j}^{\,\mathrm{Zar}}$.
+\end{lemma}
+\begin{proof}
+The dimension bound makes $Z$ proper. If $\Dcal_{j+1}\subset Z$,
+translation invariance of $Z$ under $U$ yields
+$(U+\Dcal_j)+\Dcal_1\subset Z$. Taking the closure with each
+rank-one summand fixed gives $Z+\Dcal_1\subset Z$. Iteration gives
+all matrices, which is impossible. Real rational products of two
+matrices of inner dimension $j+1$ are Zariski dense in $\Dcal_{j+1}$
+by polynomial interpolation in their entries.
+\end{proof}
+
+Fix $m,n\ge4$ and $3\le k\le\min(m,n)$, write $r=k-1$ and
+$L=m+n-1$. Assume
+\begin{equation}\label{eq:lift}
+                  (m-r)(n-r)\ \ge\ L-3 .
+\end{equation}
+For $2\le t\le\min(4,r)$ let $\hil_t$ denote the
+$(m-t)$ by $(n-t)$ Hankel space. We can choose a single
+real rational $m$ by $n$ matrix $A$ of rank at most $r-1$
+such that for all those $t$ the lower-right submatrix $A_t$ satisfies
+\begin{equation}\label{eq:outside}
+               A_t\notin Z_t=
+       \overline{\hil_t+\Dcal_{r-t}}^{\,\mathrm{Zar}}.
+\end{equation}
+Indeed $\dim\hil_t=L-2t<(m-r)(n-r)$. In a factorization of
+$A$ of inner dimension $r-1$, we can realize every matrix of rank
+at most $r-t+1$ on that submatrix. By \cref{le:coset} each
+exclusion is a nonempty Zariski open condition on the factor
+parameters. A finite intersection of these is nonempty and contains
+a real rational parameter point. We may also set the first two
+rows and columns of $A$ equal to zero.
+
+\subsection{The state}
+Let $H(y)=(y_{i+j})$ be $m$ by $n$. Use the covariance $V$ of
+\cref{sec:wr}, now with $L=m+n-1$ and $N$ fixed sufficiently large.
+The state with columns $H(y)$ and covariance $V$ has transpose in
+the interior of $\Co_2$. The corner proof applies verbatim with
+zero correction, since $m,n\ge4$, and the strictly diagonally
+dominant residual permits a neighborhood of complex Hermitian
+perturbations. The cost still has strictly negative average.
+
+For a small positive parameter $\tau$ set
+\[
+     X_\tau(y)_{ij}=\tau^{i+j}y_{i+j}+\tau^{2L}z A_{ij},
+       \qquad z=27y_0+4y_2,\qquad F_\tau y=\ket{X_\tau(y)} .
+\]
+Take $R_\tau=F_\tau V F_\tau^*$. Undo the invertible local
+diagonals with entries $\tau^i,\tau^j$. The correction becomes
+$\tau^{2L-i-j}z A_{ij}$ and tends to zero, so $F_\tau$ is injective
+and the transpose is positive definite in $\Co_2$ for small $\tau$.
+Both properties survive invertible local filters. The columns
+in our ensemble have rank at most $2+(r-1)=k$. We prove that
+the Schmidt number cannot be smaller.
+
+\subsection{Preserving Hankel form in a moving pivot chart}
+Suppose that for a sequence $\tau\to0$ the state admits
+decompositions of ranks at most $r$. Pull the columns back by a
+left inverse of $F_\tau$. Their squared norms sum to $\tr V$ and
+their total cost $q$ from \cref{eq:sextic} is a fixed negative
+number. Thus for each $\tau$ some normalized column $y(\tau)$
+has $q(y(\tau))$ at most this total divided by $\tr V$. Pass to a
+subsequence with $y(\tau)\to y$. Then $q(y)<0$ and $z(y)\ne0$.
+
+Some leading square of $H(y)$ of order $t$ with $2\le t\le4$
+is invertible. If $y_0=0$, one of $y_1,y_2$ is nonzero, so the
+first nonzero anti-diagonal gives such a square. If $y_0\ne0$
+let $t$ be the first index with $y_t\ne y_0(y_1/y_0)^t$.
+It exists between two and four by the power-vector inequality.
+Eliminating $y_0$ in the leading $t$-square exposes a nonzero
+initial anti-diagonal of length $t-1$ with entries
+$y_t-y_0(y_1/y_0)^t$. This proves the assertion. Undoing the
+local diagonals and taking limits shows $\rank H(y)\le r$,
+so $t\le r$.
+
+We detail the change of basis because a raw Schur complement need
+not be Hankel. Define a functional $\ell(x^j)=y(\tau)_j$, and
+let $P$ subtract from a polynomial the unique polynomial of degree
+below $t$ that makes the remainder orthogonal to all degrees below
+$t$ under $\ell(fg)$. This uses the invertible leading square.
+Set
+\[
+       f_0=P(x^t),\qquad f_{i+1}=P(x f_i)
+       \quad (t+i+1\le\max(m,n)-1).
+\]
+These monic polynomials have degrees $t+i$, with bounded coefficients
+as $\tau\to0$. Their pairing is Hankel because whenever both
+sides occur,
+\[
+        \ell(f_{i+1}f_j)=\ell(x f_i f_j)=\ell(f_i f_{j+1}).
+\]
+Only moments through degree $L-1$ are used. Use the first $t$
+monomials and then the polynomials
+$\tau^{t+i} f_i(x/\tau)$ as row and column bases for the scaled
+pairing. Both transformations tend to the identity. In these bases
+the unperturbed part of $X_\tau$ is block diagonal with upper
+block $B=\diag(\tau^i)_{i<t} H_t\diag(\tau^i)_{i<t}$, where $H_t$
+is the leading square of $H(y(\tau))$, and a lower block in
+$\hil_t$.
+
+Write $\epsilon=\tau^{2L}z(y(\tau))\ne0$. The transformed perturbation
+is $\epsilon(A+o(1))$. Since $\|B^{-1}\|=O(\tau^{-2(t-1)})$, the
+upper block stays invertible and the cross term in its Schur complement
+is $O(|\epsilon|^2\tau^{-2(t-1)})=o(|\epsilon|)$. The rank of the
+Schur complement is at most $r-t$. Thus dividing by $\epsilon$ gives
+\[
+           A_t+o(1)\in \hil_t+\Dcal_{r-t}.
+\]
+This contradicts \cref{eq:outside}, since a Zariski closed set is
+Euclidean closed. It follows that for all sufficiently small
+positive rational $\tau$ the state has exact Schmidt numbers $(k,2)$.
+This proves \cref{th:pivot}.
+\hfill$\square$
+
+This proof is existential in the coset representatives and in the
+small parameter. \Cref{sec:ten} gives explicit states on nine
+and ten levels. The modular certificates in \cref{sec:jl}
+serve a different purpose. They exclude \emph{every} low-rank
+direction and require the stronger dimension condition there.

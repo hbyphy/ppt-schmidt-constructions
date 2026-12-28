@@ -1,0 +1,9 @@
+real X third pivots > 2^-5, residual < 2^-40, full real derivative
+  complex 112 by 128 right inverse norm < 2^9, minimum rounded pivot >= 2^-11
+real Y third pivots > 2^-5, residual < 2^-40, full real derivative
+  complex 112 by 128 right inverse norm < 2^9, minimum rounded pivot >= 2^-10
+example X third pivots > 2^-5, residual < 2^-40, full real derivative
+  complex 112 by 128 right inverse norm < 2^9, minimum rounded pivot >= 2^-10
+example Y third pivots > 2^-5, residual < 2^-40, full real derivative
+  complex 112 by 128 right inverse norm < 2^9, minimum rounded pivot >= 2^-10
+PASS. The contraction in PROOF.md allows the full 2^-35 change of either factor.

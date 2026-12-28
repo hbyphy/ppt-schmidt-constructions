@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=29mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,xcolor}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{accent}{HTML}{006D68}
+\usepackage[style=numeric-comp,sorting=none,giveninits=true,maxbibnames=9,isbn=false,doi=true,url=true,eprint=true,backend=biber]{biblatex}
+\addbibresource{references.bib}
+\AtEveryBibitem{\ifentrytype{article}{\clearfield{eprint}\clearfield{eprinttype}}{}}
+\renewcommand{\bibfont}{\normalfont\small}
+\setlength{\bibitemsep}{3.3pt}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A four-by-six PPT state with minimum Schmidt rank three in both ranges},pdfauthor={},pdfsubject={Research preprint}}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+\titleformat{\section}{\sffamily\bfseries\large\color{ink}}{\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.15ex plus .6ex minus .2ex}{.95ex}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{1.65ex plus .3ex}{.8ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\E}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\hil}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\ssq}{\scriptscriptstyle}
+\renewcommand{\arraystretch}{1.16}
+\setlist{leftmargin=1.65em,itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{2.3pt plus .7pt minus .4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.1em}
+\setcounter{tocdepth}{1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\ifdefined\RunningHeader\pagestyle{empty}\fi

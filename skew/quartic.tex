@@ -1,0 +1,146 @@
+\section{Fourth minors and the effect of local deletion}\label{sec:quartic}
+
+There is a common witness construction for the three states.
+Write the two-by-two blocks of a coefficient matrix as
+\[
+ X=\begin{pmatrix}T&A\T&B\\ A&B&C\\ B&C&D\end{pmatrix},\qquad
+ \begin{aligned}
+ B&=S(a,b,c),\quad C=S(c,d,e),\quad D=D\T,\\
+ x&=T_{01}-T_{10},\quad y=A_{10}-A_{01}.
+ \end{aligned}
+\]
+For increasing strings $I,J$ of length four in zero-based notation
+put $[I,J]=\det X_{I,J}-\det X_{J,I}$. Determinant expansion gives
+\begin{align*}
+ xy(ae-c^2)&=-[0123,0235]-[0123,1234]+[0124,0135]-[0125,0134],\\
+ xy(ac-b^2)&=[0123,0125]-[0123,0134],\\
+ 2xy(bd-c^2)&=-[0123,0145]-2[0123,1234]+[0124,0135]-[0125,0134],\\
+ xy(ce-d^2)&=[0123,0345]-[0123,1245].
+\end{align*}
+For $z=b+3d$ and $G=a+6c+9e$ the last three formulas also give
+$xy(z^2-cG)$ by combining the undoubled expressions with
+coefficients $-1,6,-9$. As linear functionals of the matrix of
+fourth minors, the displayed formula for $xy(ae-c^2)$ and the
+resulting formula for $xy(z^2-cG)$ have squared coefficient norms
+$8$ and $4+36(7/2)+81(4)=454$, respectively.
+
+Use O for \cref{sec:six}, D for \cref{sec:dyadic} and M for
+\cref{sec:min}. In each case let $P$ project orthogonally onto the
+range, let $Y$ be the reshape of $P\xi$ and take all the above
+coordinates on $Y$. Define
+\[
+ h=\begin{cases}
+ |z|^2-|G|^2/162-81|c|^2/2 &\text{in O, with }x=-y=z/500,\\
+ \operatorname{Re}(a\bar e)-|c|^2 &\text{in D and M, with }
+          x=y=a/N,\ N=5,8\text{ respectively}.
+ \end{cases}
+\]
+
+\begin{proposition}
+In each row of the table the rational quadratic form
+\[
+ \bra{\xi}\mathcal W\ket{\xi}
+       =-h+\eta\|\xi\|^2+\mu|e|^2+\lambda\|(I-P)\xi\|^2
+\]
+is strictly positive on nonzero kets of Schmidt rank at most three.
+It has one negative eigenvalue. The state
+$(1-t)\rho+tI/36$ has Schmidt numbers $(4,2)$ for
+$0\le t\le t_0$, with $t_0$ as given below.
+\[
+\begin{array}{c|rrrr}
+  &\eta&\mu&\lambda&t_0\\\hline
+ \mathrm O&2^{-37}&0&2^{148}&2^{-185}\\
+ \mathrm D&2^{-19}&1/800&2^{76}&2^{-94}\\
+ \mathrm M&2^{-114}&2^{-29}&2^{402}&2^{-515}
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Let $\xi$ be a unit ket of Schmidt rank at most three and write
+$\delta=\|(I-P)\xi\|$. By best rank-three approximation, the
+three smallest squared singular values of $Y$ sum to $s\le\delta^2$.
+The other three sum to at most $1-s$. The squared Frobenius norm of
+the fourth compound matrix is the fourth elementary symmetric
+polynomial of these six values. Equalizing any pair in one triple
+can only increase it, since it increases their product at fixed sum.
+Consequently
+\[
+ 27\|\Lambda^4Y\|_{\HS}^2
+ \le s(1-s)^3+3s^2(1-s)^2+s^3(1-s)
+ =s-2s^3+s^4\le\delta^2 .
+\]
+Suppose $h>0$. In O, the arithmetic-geometric mean gives
+$h\le |z^2-cG|$, and $h\le |z|^2$. By Cauchy--Schwarz on the minors,
+\[
+           h^2\le 250000\sqrt{454/27}\,\delta\le2^{20}\delta .
+\]
+The weights $3/4,1/4$ in the arithmetic-geometric mean and
+$\lambda\eta^3>(27/256)2^{40}$ give $\eta+\lambda\delta^2>h$.
+In D and M we have $h\le|ae|$ and $h\le|ae-c^2|$, so
+\[
+ h^3\le |e|^2|a|^2 |ae-c^2|\le N^2\sqrt{8/27}\,|e|^2\delta.
+\]
+Now use weights $1/2,1/3,1/6$ and
+$432\eta^3\mu^2\lambda>8N^4/27$. This proves the strict inequalities.
+They are immediate when $h\le0$.
+
+On the integer numerators the sums of $h$ in order are
+$4500000(1043/1458),1,64$, and the sums of $|e|^2$ in D and M
+are $200,2^{33}$. Thus $u=\tr(\mathcal W\rho)<0$ in each case.
+In D this is $-2^{-18}$ as in \cref{eq:global} with a smaller penalty.
+The form $-h$ has only one negative eigenvalue. The positive
+additions cannot increase this count, and the negative expectation
+forces one to remain. Direct rational substitution gives
+$t_0<-u/(\tr(\mathcal W)/36-u)$ in the three rows. This proves
+the lower bounds throughout the indicated intervals. The upper
+bounds follow by mixing the earlier ensembles with white noise.
+The intervals are sufficient conditions for detection.
+\end{proof}
+
+\subsection{Can the same five coordinates certify a smaller system?}
+For a rank-five local map $L:\C^6\to\C^5$, consider all values of
+$(a,b,c,d,e)$ admitting a completion in the specified range with
+$\rank LX\le3$. These coordinates are allowed even if the output
+ket alone does not determine them.
+
+\begin{proposition}
+For each rank-fourteen range O and D the admitted bands are dense
+in $\C^5$ for every $L$. The same statement holds with $XL\T$.
+\end{proposition}
+\begin{proof}
+Let $w=(p,s,t)$ span $\ker L$ in two-coordinate groups. Work on the
+dense open set where $B,C$ are invertible and $x\ne0$.
+Choose $(q,r)\ne0$ with $Bq+Cr=0$ and $q\T s+r\T t=0$.
+Both $q,r$ are nonzero. Choose a nonzero $\nu$ with $\nu\T r=0$
+and take $D=CB^{-1}C+\nu\nu\T$. The four-square symmetric matrix
+$H$ with blocks $B,C,C,D$ then has rank three and kernel spanned
+by $(q,r)$. Choose $A$ of prescribed skew with $A\T q=-Br$.
+This is possible since $S\mapsto Sq$ is onto for symmetric
+two-square matrices. Then $\binom AB=HJ$ for some $J$, and
+$(s,t)$ is also in the range of $H$.
+
+Take $u\ne0$ spanning $p-J\T(s,t)$ if the latter is nonzero,
+arbitrary otherwise. Take $v$ with $u_0v_1-u_1v_0=x$. Choosing
+$T=J\T HJ+uv\T$ gives
+\[
+ X=\begin{pmatrix}I&J\T\\0&I\end{pmatrix}
+   \begin{pmatrix}uv\T&0\\0&H\end{pmatrix}
+   \begin{pmatrix}I&0\\J&I\end{pmatrix}.
+\]
+It has rank four and contains $w$ in its column space. Hence
+$\rank LX=3$. Transposition changes only the prescription for $x$.
+\end{proof}
+
+It follows that any Hermitian form on these five coordinates
+nonnegative on the low-rank completions must be positive semidefinite.
+For M there are two exceptional types, analyzed in the supplement
+\texttt{quartic/CROPS.md}. Their closures are unions of $a=0$
+with the vanishing locus of a three-by-three minor on the band.
+Each such submatrix contains all five variables. Its covariance
+is PPT for any original PPT state on that support. By the
+two-qutrit theorem \cite{YLT} it decomposes into matrices of rank
+at most two. Pulling back by a left inverse shows that even in
+these exceptional cases no band form detects the compressed state.
+The rest of the covariance can place further restrictions on
+joint completions. The Schmidt numbers after compression remain a
+separate question.

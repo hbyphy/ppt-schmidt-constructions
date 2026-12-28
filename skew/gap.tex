@@ -1,0 +1,191 @@
+\section{When the entire range can avoid low Schmidt rank}\label{sec:jl}
+Write $r=k-1$, $L=m+n-1$, $a=m-r$, $b=n-r$.
+If every nonzero range vector has Schmidt rank at least $k$,
+projective intersection with the variety of rank at most $r$
+gives $s\le ab$ \cite{CMW08}. If the transpose is positive
+definite, the kernel contains no product vector, giving $s\ge L$.
+These are the two necessary inequalities in \cref{eq:dimension}.
+
+\paragraph{The basic existence argument.}
+The first assertion of \cref{th:jl} already follows by a small
+joint unitary rotation. Begin with a rank-$L$ separable state with
+strictly positive partial transpose, as in the method of
+\cite{JL}. For instance take the complex Gaussian average of
+projectors on $(z^{i+j})_{ij}$. Its range is the space of Hankel
+matrices. The transpose is positive definite because the monomials
+$z^i\bar z^j$ are linearly independent. Add $s-L$ positive rank-one
+terms to give rank $s$. If $s\le ab$, the $s$-planes avoiding
+nonzero vectors of rank at most $r$ are dense. Indeed, requiring
+a plane to contain a fixed line costs $mn-s$ complex dimensions,
+and the forbidden lines have dimension $mn-ab-1$. Move the range
+to such a plane by a unitary near the identity on the joint Hilbert
+space. Strict transpose positivity persists. Moving the range
+leaves the rank unchanged. Adding one extra direction to the
+original range, as in \cite[Sec.~1.2]{JL}, would require the
+strict inequality $L<ab$.
+
+The rotation argument does not specify either Schmidt number
+exactly. We next realize the two upper bounds and retain the
+stronger support condition at the same time.
+
+\subsection{A spanning lemma for products of polynomials}
+
+\begin{lemma}\label[lemma]{le:poly}
+If $L\le ab$, there are integer polynomials $P_0,\ldots,P_{a-1}$
+of degree below $m$ and $Q_0,\ldots,Q_{b-1}$ of degree below $n$
+such that their $ab$ products span the polynomials of degree below
+$L$ over $\C$.
+\end{lemma}
+\begin{proof}
+Assume $m\ge n$, so $a\ge b$. The inequality is equivalent to
+$(a-1)(b-1)\ge2r$, hence $b\ge2$ and $a\ge3$.
+Arrange the coefficients in matrices $P,Q$ with $a,b$ columns
+of lengths $m,n$. A nonzero functional annihilating the products
+corresponds to a nonzero Hankel matrix $H=(h_{i+j})$ with
+$P\T H Q=0$.
+
+For $t<n$ the projective family of rank-$t$ Hankel matrices has
+dimension at most $2t-1$. Indeed at such a point the tangent
+conditions for rank at most $t$ impose
+$x\T\dot H y=0$ for every pair from the left and right kernels,
+by differentiating the order-$(t+1)$ minors in a chart with an
+invertible $t$-minor. The rank of these conditions on Hankel
+coordinates is the dimension of the space of products of two
+polynomial spaces of dimensions $m-t,n-t$. This is at least
+$m+n-2t-1$. Choose bases in order of strictly increasing degree.
+Multiply the first element of the first list by the entire second
+list, then the remaining elements of the first list by the last
+element of the second. All leading degrees strictly increase.
+Subtracting these conditions from $L$ and projectivizing gives
+the asserted bound.
+
+For $H$ fixed of rank $t$, stratify by $u=\rank(HQ)$. The
+codimension of the constraints on the pair $(P,Q)$ is
+\[
+                         (t-u)(b-u)+au .
+\]
+Indeed $HQ$ varies freely in $t$ by $b$ coordinates and each
+column of $P$ must annihilate its image. Restricting to full
+column rank $P,Q$ loses no generality in this dimension count.
+For $t<n$ this codimension is at least $2t$. If $u\le b-2$
+the assertion follows termwise. If $u=b-1$, use
+$(a-2)(b-1)\ge r\ge t-b+1$. If $u=b$, use
+$(a-2)b=(a-1)(b-1)+a-b-1\ge2r-1$ and $t-b\le r-1$.
+For $t=n$ one has $u=b$, giving codimension $ab\ge L$,
+while the projective parameter $H$ has dimension at most $L-1$.
+
+The incidence thus projects to a set of smaller dimension than the
+space of pairs. A maximal minor of the product coefficient matrix
+is a nonzero polynomial of degree at most $L$ in each variable.
+The integer grid $\{0,\ldots,L\}$ in each variable suffices by
+interpolation.
+\end{proof}
+
+\subsection{A deformation preserving an upper bound on pure rank}
+
+Represent an $m$ by $n$ matrix by its polynomial in $x,y$, with
+the entry $ij$ the coefficient of $x^iy^j$. A separate variable
+$z$ parametrizes a curve of matrices. Define
+\[
+ \begin{array}{ll}
+ A_0=\sum_{i<m}x^iz^i, & B_0=\sum_{j<n}y^jz^j,\\
+ U=\sum_{i<a}x^iP_i(z),& V=\sum_{j<b}y^jQ_j(z).
+ \end{array}
+\]
+Choose a prime $\pi>\max(m,n)$ not dividing a nonzero maximal
+minor from \cref{le:poly}. Let $h$ be a large positive integer
+divisible by $\pi$. Set
+\begin{align}
+ D(z)&=(h A_0+x^r U)(h B_0+V)
+        +\sum_{j=1}^r(-1)^j\binom rj x^{r-j}U\,y^jV\label{eq:deform}\\
+     &=h^2 A_0B_0+h(A_0V+x^r U B_0)+(x-y)^r UV
+            =\sum_{j=0}^{L-1}z^j D_j .\nonumber
+\end{align}
+The first line expresses $D(z)$ as a sum of $k$ product matrices
+for every $z$. Modulo $\pi$ the $L$ coefficient matrices are
+independent by \cref{le:poly} and injectivity of multiplication
+by $(x-y)^r$. Extend them to $s$ independent vectors over that
+field using matrices $(x-y)^r x^i y^j$ with $i<a,j<b$.
+Denote these extra columns by $D_L,\ldots,D_{s-1}$. They have
+Schmidt rank $k$.
+
+\paragraph{From a finite field to all complex superpositions.}
+Over the algebraic closure of the residue field, every nonzero
+matrix in this span is a multiple of $(x-y)^r$. Its lowest
+nonzero homogeneous part in total degree has at least $r+1$
+terms. Indeed putting $y=1$ gives a zero of multiplicity at least
+$r$ at $x=1$. With at most $r$ nonzero monomials the first
+successive derivatives, starting with order zero, would give an
+invertible falling-factorial Vandermonde matrix on the distinct
+exponents, all less than $\pi$. Thus the first nonzero
+anti-diagonal gives a triangular minor of order at least $k$.
+This is an anti-diagonal minimum-rank argument in the spirit of
+\cite{CMW08}.
+
+The homogeneous $k$-minors of $\sum_j w_j D_j$ have only the zero
+common solution in that algebraic closure. By the Nullstellensatz
+the ideal contains a power of each variable and hence all monomials
+of sufficiently high degree. The associated coefficient matrix
+of the minors multiplied by all monomials of complementary degree
+therefore has full row rank modulo $\pi$, with rows indexed by
+output monomials. A nonzero maximal minor remains nonzero in
+characteristic zero. Thus the same system has no nonzero complex
+solution. No bound on the auxiliary degree is needed.
+
+\paragraph{Positivity and both Schmidt numbers.}
+Put $c=\lfloor(L-1)/2\rfloor$ and
+\begin{equation}\label{eq:rh}
+ R_h=\sum_{j<L}4^{(j-c)^2}P_{D_j}
+                        +\sum_{j=L}^{s-1}P_{D_j}.
+\end{equation}
+Take $z$ of uniform phase, independently of a real Gaussian
+$\log|z|$ of mean $-2c\log2$ and variance $\log2$. Then
+$\mathbb E|z|^{2j}=4^{(j-c)^2-c^2}$. The first sum equals
+$4^{c^2}\mathbb E P_{D(z)}$ and lies in $\Co_k$ by
+\cref{eq:deform} and closedness of the cone. The normalized
+slice is the convex hull of a compact set. The extra terms have
+rank at most $k$ as well. The support test now proves exact
+Schmidt number $k$ and operator rank $s$.
+
+As $h$ tends to infinity, $h^{-4}R_h$ tends to the Hankel
+ensemble with matrices $(\mathbf 1_{i+j=\ell})_{ij}$ and
+weights $4^{(\ell-c)^2}$. On its transpose scale both sides
+by the diagonal $w_{ij}=2^{-(i+j-c)^2}$. The diagonal entries
+become one. Off-diagonal entries can occur only between
+$(i,j)$ and $(i+t,j+t)$, where they equal $4^{-t^2}$ by the
+weight formula. The absolute off-diagonal row sum is at most
+$2\sum_{t\ge1}4^{-t^2}\le2/3$. Hence the scaled transpose of
+$R_h$ is strictly diagonally dominant for all sufficiently large
+multiples of $\pi$. The rational test terminates. The argument
+of \cref{sec:min} gives $R_h^\Gamma\succ0$ and
+$\SN(R_h^\Gamma)=2$. Dividing by the trace proves \cref{th:jl}.
+\hfill$\square$
+
+\begin{corollary}\label[corollary]{co:asym}
+Let $g(d)$ be the maximum of
+$\SN(R)-\SN(R^\Gamma)$ among $d$ by $d$ PPT states. Then
+$\lim_{d\to\infty}g(d)/d=1$. The same limit holds if both
+operators must be positive definite.
+\end{corollary}
+\begin{proof}
+For $d\ge4$ use $k=d-\lfloor\sqrt{2d-2}\rfloor$ in
+\cref{th:jl}. The lower bound is $k-2$ and $g(d)\le d-2$
+since a separable transpose forces a separable state. A sufficiently
+small positive rational multiple of the identity can be added before
+normalization. Both upper bounds persist by convexity and the
+lower bound persists by closedness of $\Co_{k-1}$.
+\end{proof}
+
+\begin{corollary}
+When $m+n-1\le (m-k+1)(n-k+1)$, an indecomposable
+$(k-1)$-block-positive matrix can have the largest possible
+negative index $(m-k+1)(n-k+1)$.
+\end{corollary}
+\begin{proof}
+Take $s=ab$ and let $\Pi$ be the support projector in \cref{th:jl}.
+The form $I-\Pi-\epsilon I$ is strictly positive on the compact
+unit slice of ranks below $k$ for sufficiently small $\epsilon>0$,
+and it detects the PPT state. The negative subspace of every such
+block-positive form avoids those ranks, so its dimension cannot
+exceed $ab$.
+\end{proof}

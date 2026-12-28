@@ -1,0 +1,177 @@
+\input{preamble}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\pack}{\operatorname{pack}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Fr}{\mathrm{F}}
+\newcommand{\pc}{\mathrm{pc}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\begingroup
+\centering
+{\sffamily\bfseries\color{ink}\fontsize{20.5}{24.5}\selectfont
+A four-by-six PPT state with minimum\\[.12em]
+Schmidt rank three in both ranges\par}
+\vspace{.6em}
+{\sffamily\small\color{accent}Research draft for verification\quad\textbar\quad 28 December 2026\par}
+\endgroup
+\vspace{.75em}
+\begin{quote}\small
+\noindent\textbf{Abstract.}
+We give a computer-assisted existence proof for a state of rank eight
+on $\C^4\otimes\C^6$ with positive partial transpose of rank eight.
+Every nonzero vector in either range has Schmidt rank at least three.
+Together with a real example on five by five this answers a
+question of Singh and Arvind and classifies the local dimensions
+that admit the two range conditions. A basis of exterior powers
+built from 56 product zeros gives Schmidt number exactly three on
+each side. The main verification problem is that the equations for
+the two Gram factors have a singular derivative. We add auxiliary
+projectors and use the opposite signs of their combination on two
+families of product zeros to remove all auxiliary variables. Integer
+arithmetic and an independent interval calculation verify the finite
+bounds. There is also a real solution, although a symmetric class
+of factorizations is impossible. A separate five-by-five integer
+matrix of trace 101 admits a minimum-length real ensemble.
+\end{quote}
+
+\section{The first possible dimensions}
+Identify a ket on $A\otimes B=\C^m\otimes\C^n$ with its coefficient
+matrix in product bases. Its complex matrix rank is its Schmidt rank.
+For a nonzero positive operator $R$ put
+\[
+ d(R)=\min_{0\ne v\in\Ran R}\SR(v),\qquad
+ \SN(R)=\min_{R=\sum_j\proj{v_j}}\ \max_j\SR(v_j).
+\]
+Every column of a positive decomposition lies in the range, as seen
+by testing on the kernel. Thus $d(R)\le\SN(R)$ \cite{TH}. A large
+Schmidt number can coexist with product vectors in the range
+\cite{KG,SA}. We ask for the stronger lower bound on $d(R)$.
+Here $\Gamma$ is partial transpose in Bob's basis, and PPT means that
+both $R$ and $R^\Gamma$ are positive semidefinite.
+
+\begin{theorem}\label{th:main}
+There exists a PPT state $\rho$ on $\C^4\otimes\C^6$ with
+\[
+ \rank\rho=\rank\rho^\Gamma=8,\qquad
+ d(\rho)=d(\rho^\Gamma)=\SN(\rho)=\SN(\rho^\Gamma)=3.
+\]
+Each range supports a unique normalized PPT operator. These examples
+belong to a smooth local family of real dimension $119$ on the
+rank-$(8,8)$ stratum. One can also choose real entries, with a
+local real family of dimension $59$ among real states.
+\end{theorem}
+
+Singh and Arvind \cite[Proposition 2 and Sec.~IV]{SA} exclude
+$d\ge3$ for PPT states in $3$ by $n$, $4$ by $4$ and $4$ by $5$,
+and leave rank eight in $4$ by $6$ open. With smaller first factor the
+condition is impossible for dimensional reasons. It follows that $24$
+is the smallest possible ambient dimension.
+
+\begin{corollary}\label[corollary]{co:classes}
+For $m\le n$ a PPT state with $d(\rho),d(\rho^\Gamma)\ge3$ exists
+exactly when $m=4,\ n\ge6$ or $m\ge5$. The list is unchanged if
+one requires just $d(\rho)\ge3$. Both Schmidt numbers can be three.
+\end{corollary}
+\begin{proof}
+The exclusions above apply to one range. For sufficiency combine
+\cref{th:main,th:five} and embed by local isometries, conjugating
+the Bob isometry on the transpose.
+\end{proof}
+
+\paragraph{Why the singular case matters.}
+For $d(R)\ge3$, the projective rank-at-most-two variety has codimension
+$(m-2)(n-2)$, so $\rank R\le(m-2)(n-2)$ \cite{CMW08}.
+If $R^\Gamma$ is positive definite the kernel of $R$ avoids the
+product variety and $\rank R\ge m+n-1$ \cite{JL}.
+On four by six these bounds are eight and nine. On five by five
+both are nine. For the latter take the average of projectors on
+$(z^{i+j})_{0\le i,j<5}$ for a complex Gaussian $z$ with full
+support. Its rank is nine and its partial transpose is positive
+definite by independence of $z^i\bar z^j$. Arbitrarily nearby
+nine-planes avoid rank at most two. Indeed containing a fixed
+line costs $25-9=16$ complex dimensions on the Grassmannian and
+the forbidden lines form a variety of dimension $24-9=15$.
+A small joint unitary rotation to such a plane preserves strict
+transpose positivity. This elementary variation on \cite{JL} cannot
+apply to the singular transpose of \cref{th:main}.
+
+\paragraph{Organization.}
+The product-zero geometry in \cite[Sec.~IV]{CD} motivates two separate
+steps here. We first give an upper bound from a complete set of
+transverse zeros. We then construct simultaneous Gram factors by
+solving an augmented system. A test on all cubic minors of the two
+ranges gives the lower bound. The inputs are small dyadic arrays in
+the files \texttt{example.json} and \texttt{real.json}. Each defines
+the center of a certified neighborhood. Rounding a singular PPT operator
+itself would not in general preserve positivity.
+
+\section{An exterior basis from the product zeros}\label{sec:wed}
+Suppose $R=M^\dagger M$ where $M:A\otimes B\to E$ is surjective.
+A pair $a,b$ of nonzero vectors with $M(a\otimes b)=0$ is called
+a product zero. Its projective class is transverse if the differential
+\[
+ (A/\C a)\oplus(B/\C b)\longrightarrow E,\qquad
+ ([u],[v])\longmapsto M(u\otimes b+a\otimes v)
+\]
+is an isomorphism. Write $p^{\pc}=a\otimes\bar b$ for $p=a\otimes b$
+using the chosen factors. If $R$ is PPT then
+$\langle p^{\pc},R^\Gamma p^{\pc}\rangle=0$ at a product zero, so
+$R^\Gamma p^{\pc}=0$. Its matrix elements give
+\begin{equation}\label{eq:swap}
+       M(A\otimes b)\perp M(a\otimes B).
+\end{equation}
+
+\begin{theorem}\label{th:wedge}
+Let $m,n\ge2$, $e=m+n-2$, $\dim E=e$, and $M^\dagger M$ be PPT.
+Suppose there are $\binom e{m-1}$ distinct transverse product lines
+$a_i\otimes b_i$ in $\ker M$. The unit volume vectors of the spaces
+$L_i=M(A\otimes b_i)$ form an orthonormal basis of $\bigwedge^{m-1}E$.
+In particular
+\begin{equation}\label{eq:parseval}
+ \sum_i\Pi_{L_i}=\binom{e-1}{m-2}I_E,\qquad
+ \SN(M^\dagger M)\le \min(m-1,n-1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Transversality and \eqref{eq:swap} give $\dim L_i=m-1$ and
+$L_i^\perp=M(a_i\otimes B)$. The kernels in either variable at
+a zero are exactly the specified lines. Hence different product
+zeros share neither projective factor. When $i\ne j$,
+\[
+        0\ne M(a_j\otimes b_i)\in L_i\cap L_j^\perp .
+\]
+The matrix of overlaps of orthonormal bases of $L_i$ and $L_j$
+is singular. Its determinant is the inner product of their volume
+vectors. Counting the resulting orthogonal unit vectors gives a basis.
+
+For a unit $z\in E$, contraction by $z$ on the volume vector of $L_i$
+has squared norm $\|\Pi_{L_i}z\|^2$. The sum over the orthonormal basis
+is the squared Frobenius norm of the contraction. In standard wedge
+coordinates starting with $z$, exactly $\binom{e-1}{m-2}$ basis
+elements contribute one each. This proves the first identity.
+Expand every $\Pi_{L_i}$ using an orthonormal basis of $L_i$ and
+apply $M^\dagger$ to its columns. They are orthogonal to
+$a_i\otimes B$ by \eqref{eq:swap}, so their Schmidt ranks are at
+most $m-1$. Interchange the factors for the other bound.
+\end{proof}
+
+For four by six, the number of lines is $56$, the constant in
+\eqref{eq:parseval} is $21$, and the first expansion uses $168$ kets.
+The line count is the degree of the Segre variety. In the terminology
+of \cite[Theorems 32 and 34]{CD} this is the count for good PPT states
+of rank $m+n-2$. The proof below constructs the lines directly.
+
+\input{correction}
+\input{support}
+\input{verification}
+\input{symmetry}
+\input{five}
+\input{trace101}
+\par\smallskip\noindent\textit{Status.}
+This research preprint was developed with AI assistance. The
+companion programs check the finite inequalities. The mathematical
+arguments and any novelty claims require independent review.
+\printbibliography
+\end{document}

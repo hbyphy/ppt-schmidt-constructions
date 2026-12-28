@@ -1,0 +1,119 @@
+\section{Correcting two Gram factors at once}\label{sec:cor}
+We now fix $m=4$, $n=6$, $e=8$ and index Bob fastest. The norm on
+matrix variables is Frobenius and the norm on tuples is Euclidean.
+Inverse bounds use the induced operator norm. The coordinates
+$\pack(H)$ of a Hermitian matrix are the diagonal, real strict upper
+triangle and imaginary strict upper triangle in turn. This is an
+invertible real-linear change of coordinates of norm at most one.
+
+\subsection{Why extra variables are needed}
+Consider the desired equation
+\[
+                  (X^\dagger X)^\Gamma-Y^\dagger Y=0,
+            \qquad X,Y\in\C^{8\times24}.
+\]
+At a solution with a product zero $a\otimes b$ of $X$ the vector
+$a\otimes\bar b$ is killed by $Y$. Testing the left hand side on that
+fixed product gives a difference of squared norms, both zero to
+first order. Every independent such projector therefore costs one
+equation in the linearization.
+
+Let $X_0,Y_0$ and $(a_i,b_i)_{i=1}^{56}$ be the dyadic inputs of
+\cref{sec:data}. Keep the following vectors and matrices fixed
+throughout the correction,
+\[
+ p_i=a_i\otimes\bar b_i,\qquad P_i=p_i p_i^\dagger,\qquad
+ G_{ij}=\tr(P_iP_j).
+\]
+For $t\in\R^{56}$ define
+\begin{equation}\label{eq:aug}
+ T(t)=\sum_i t_iP_i,\qquad
+ F(X,Y,t)=\pack\big((X^\dagger X)^\Gamma-Y^\dagger Y-T(t)\big).
+\end{equation}
+Write $w_0=(X_0,Y_0,0)$ and $J=DF(w_0)$. We use the following
+finite inequalities established in \cref{sec:data}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $Z_0=X_0,Y_0$ one has $7<\|Z_0\|_\Fr^2<9$,
+$\|Z_0Z_0^\dagger-I\|_\Fr<1/8$, and
+$\|(X_0^\dagger X_0)^\Gamma-Y_0^\dagger Y_0\|_\Fr<2^{-45}$.
+\item All $\|a_i\|,\|b_i\|$ lie in $(1/2,9/8)$. The residuals
+$\|X_0(a_i\otimes b_i)\|$ and $\|Y_0p_i\|$ are below $2^{-39}$.
+\item The matrices $X_0^\dagger,Y_0^\dagger,G,J\T$ have left
+inverses of norm below 256. Here $J$ has size $576\times824$.
+\item At each of $(Z_0,a,b)=(X_0,a_i,b_i)$ and
+$(Y_0,a_i,\bar b_i)$ fix a largest coordinate of each factor in
+modulus. On the remaining $3+5$ complex coordinates the operator
+$D(u,v)=Z_0(u\otimes b+a\otimes v)$ has inverse norm below 256.
+\end{enumerate}
+
+\begin{lemma}\label[lemma]{le:aug}
+There is a zero of $F$ within $r=2^{-35}$ of $w_0$. Both Gram
+factors have rank eight there.
+\end{lemma}
+\begin{proof}
+Take $K=J\T(JJ\T)^{-1}$, a right inverse of norm below 256.
+Write $F(w_0+h)=F(w_0)+Jh+Q(h)$. Partial transpose preserves
+Frobenius norm. The quadratic terms from the two Gram matrices give
+$\|Q(h)\|\le\|h\|^2$. On the radius-$r$ ball $Q$ is $2r$-Lipschitz
+by the product inequality and Cauchy--Schwarz. The iteration
+\[
+       h_0=0,\qquad h_{j+1}=-K\big(F(w_0)+Q(h_j)\big)
+\]
+maps the closed ball into itself since $256(2^{-45}+r^2)<r$.
+Its Lipschitz constant is at most $512r<1$. The limit solves
+\eqref{eq:aug}. The lower bounds on the singular values of the center
+factors persist because $r<1/256$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{le:charts}
+At any zero $(X,Y,t)$ as in \cref{le:aug} each of the 112 product
+charts in \textup{(iv)} contains a transverse zero of the corrected
+factor. The factors of the product move by at most
+$\delta=2^{-23}$ in the Euclidean norm on the pair.
+\end{lemma}
+\begin{proof}
+For $Z=X$ or $Y$ write
+\[
+ Z\big((a+u)\otimes(b+v)\big)=
+ Z(a\otimes b)+D(u,v)+(Z-Z_0)(u\otimes b+a\otimes v)+Z(u\otimes v).
+\]
+On the radius-$\delta$ ball the constant term has norm at most
+$2^{-39}+2r$. The perturbation of the derivative has norm at most
+$3r$. The last term has norm at most $4\delta^2$ and Lipschitz
+constant at most $8\delta$. Moving all terms except $D(u,v)$ to
+the right and multiplying by $D^{-1}$ gives a contraction because
+\[
+ 256(2^{-39}+2r+3r\delta+4\delta^2)<\delta,\qquad
+ 256(3r+8\delta)<1.
+\]
+The second bound also gives invertibility of the derivative at the
+root. Each held coordinate is nonzero, so this is a transverse
+projective zero.
+\end{proof}
+
+\subsection{Two signs force every auxiliary coefficient to vanish}
+Write $q_i^X$ for the partial conjugate of the corrected zero of $X$,
+and $q_i^Y$ for the corrected zero of $Y$ itself. Both are within
+$3\delta$ of $p_i$. Their norms and $\|p_i\|$ are below two, hence
+\begin{equation}\label{eq:cross}
+        \|q_i^Z(q_i^Z)^\dagger-P_i\|_\Fr\le12\delta,\qquad
+        \|P_i\|_\Fr\le(9/8)^4<2.
+\end{equation}
+Let $T=T(t)$. Testing the equality from \cref{le:aug} at the two
+corrected products gives
+\[
+ \langle q_i^X,Tq_i^X\rangle=-\|Yq_i^X\|^2\le0,\qquad
+ \langle q_i^Y,Tq_i^Y\rangle=\|X(q_i^Y)^{\pc}\|^2\ge0 .
+\]
+Consequently $|(Gt)_i|\le12\delta\|T\|_\Fr
+\le24\delta\sqrt{56}\|t\|$. By \textup{(iii)},
+\[
+                  \|t\|\le256\cdot24\cdot56\delta\,\|t\|<\|t\|
+                  \quad\text{if }t\ne0.
+\]
+This proves $t=0$ exactly. For each list the matrix of overlaps
+$\tr(q_i^Z(q_i^Z)^\dagger P_j)$ differs from $G$ in operator norm
+by at most $24\cdot56\delta$. It is invertible by the same estimate.
+The 56 corrected projective zeros in each list are therefore distinct.
+The two factors define $R=X^\dagger X$ and $R^\Gamma=Y^\dagger Y$.
+Applying \cref{th:wedge} gives Schmidt numbers at most three.

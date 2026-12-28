@@ -1,0 +1,154 @@
+\section{A real construction on five by five}\label{sec:five}
+We finish the dimensional classification by a deformation of a
+separable operator. The two Gram matrices now agree throughout.
+The key point is to control combinations where one coefficient
+dominates another on a scale intermediate between the perturbation
+and a fixed constant.
+
+\begin{theorem}\label{th:five}
+There is a real state on five by five with $R=R^\Gamma$,
+$\rank R=9$, and $d(R)=\SN(R)=3$.
+\end{theorem}
+\begin{proof}
+For nine real $5\times5$ matrices $Z_i$, indexed from zero, form
+the positive operator $R=\sum_i\proj{Z_i}$ using the ket convention.
+It is invariant under partial transpose exactly when
+\begin{equation}\label{eq:w2}
+             \mathcal F(Z)=\sum_i\textstyle\bigwedge^2 Z_i=0,
+\end{equation}
+one equation for each pair of rows and pair of columns. Start at
+nine generic real products $z_i=a_i b_i\T$. Write
+$D=D\mathcal F(z)$. For $S$ of size at most three let $\pi_S$
+project to the tensor product of the quotients by the spans of
+$a_i$ and $b_i$ for $i\in S$. In coordinates sending those
+products to distinct initial diagonal units, retain the bottom
+right square block. Put $W_S=\spanof_\C\{\pi_S z_i:i\notin S\}$.
+
+\paragraph{Generic products.}
+Every nonzero coefficient vector giving a complex combination of
+rank at most two is supported on at most two indices. After a
+singleton projection, every nonzero coefficient vector on the other
+eight products giving rank at most one uses a single index.
+To prove both assertions, take $d=5$ or $4$, with $d+4$ products
+in a $d$-square block and rank cutoff $d-3$. On a fixed coefficient
+support of size $h\le d$, independence of both lists of factors
+gives rank $h$. For $h>d$ the matrix of first factors has full row
+rank. For fixed nonzero coefficients on that support, the map from
+the second factors to the sum of weighted products is onto the
+matrix space. Thus the rank condition has codimension nine while
+the projective coefficients give only $h-1\le8$ parameters. The
+incidence has proper closure after projection. For the singleton
+case fix the removed product first and use surjectivity onto both
+quotient factors.
+
+Also the $z_i$ are independent, the remaining projected products
+are independent for $|S|=1,2$, and they span the four-dimensional
+block for $|S|=3$. This follows by specializing to coordinate units
+in each quotient. All the genericity statements are finite
+intersections of nonempty Zariski open conditions. They hold
+simultaneously for real parameters since such parameters are Zariski
+dense.
+
+\paragraph{Two small differential tests.}
+Deleting the 25 variation coordinates of any one summand leaves
+$D$ of rank 100. For any pair $S=\{i,j\}$, the map
+\[
+             H\longmapsto(DH,\pi_S H_i,\pi_S H_j)
+\]
+has rank 118. It suffices to check open conditions for the first
+index and the first pair. Take $a_0=b_0=e_0$, $a_1=b_1=e_1$
+and use the rows below for the remaining $a_i\T,b_i\T$,
+respectively.
+\[
+ \begin{pmatrix}
+ -2&2&-2&3&1\\-1&3&3&2&-1\\2&-2&0&3&1\\-3&3&1&2&3\\
+ -1&2&1&2&2\\-1&-2&-2&-3&1\\-3&-1&0&1&2
+ \end{pmatrix}
+ \qquad
+ \begin{pmatrix}
+ 3&1&0&-2&-2\\0&-1&3&-1&2\\-2&0&-3&0&0\\-1&3&-3&2&2\\
+ 3&0&3&1&-3\\0&-3&3&3&-3\\-1&2&1&2&0
+ \end{pmatrix}.
+\]
+For verification, order both pairs in \eqref{eq:w2} lexicographically,
+row pair first, and each matrix row by row. The derivative row
+at a minor $ad-bc$ uses coefficients $d,a,-c,-b$ at
+$a,d,b,c$. In the second test append the nine lower-right entries
+of each of the first two variations. Scanning columns left to
+right modulo 101 and retaining each independent column, the
+maximal minors are $14$ and $66$ for the two arrays of sizes
+$100\times200$ and $118\times225$. The script \texttt{five.py}
+and its log give the elimination, also modulo 1009.
+The displayed specialization tests these two open conditions
+only. The starting products of the proof are generic.
+
+\paragraph{Selecting a tangent.}
+The first test allows $H_i$ to be arbitrary in a tangent
+$H\in\ker D$. In a four-square block the rank-at-most-one
+variety $\mathcal D_1$ has dimension seven. Since
+$\dim W_{\{i\}}=8$ and $7+8<16$, generic tangents satisfy
+\begin{equation}\label{eq:badone}
+ \pi_{\{i\}}H_i\notin
+       \overline{W_{\{i\}}+\mathcal D_1}^{\,\mathrm{Zar}} .
+\end{equation}
+The second test lets us prescribe $\pi_S H_i,\pi_S H_j$ freely
+in a tangent, so for each pair we also have
+\begin{equation}\label{eq:badtwo}
+ \{\pi_S H_i,\pi_S H_j\}\cup\{\pi_S z_k:k\notin S\}
+      \quad\text{a basis of the three-square block}.
+\end{equation}
+Choose a real tangent satisfying this finite list. The first
+test implies surjectivity of $D$, and the real implicit function
+theorem gives a real curve $Z_i(t)=z_i+tH_i+O(t^2)$ satisfying
+\eqref{eq:w2} exactly.
+
+\paragraph{The two scales.}
+Suppose along a sequence $t\downarrow0$ some complex combination
+$\sum c_k Z_k(t)$ has rank at most two. Pass to subsequences with
+$c_i=1$ a largest coefficient in modulus, $c_j=u$ a second largest,
+and all coefficients convergent. If $|u|=O(t)$, eliminate the
+coordinate corresponding to $z_i$. After division by $t$ the
+remaining Schur complement tends along a subsequence to
+$\pi_{\{i\}}H_i+\sum_{k\ne i}\lim(c_k/t)\,\pi_{\{i\}}z_k$.
+Its rank is at most one, contradicting \eqref{eq:badone}.
+
+Otherwise take $t/|u|\to0$. Then $c_k=o(|u|)$ for $k\notin S=\{i,j\}$.
+For nonzero limiting $u$ this follows from the original combination
+at the limit. When $u\to0$, eliminate $z_i$ as above and divide by
+$u$. The cross term before division is $O(|u|^2)$. The projected
+combination has limiting rank at most one with coefficient one at
+$j$, so the singleton genericity assertion proves the claim.
+
+Set $\epsilon=\max(t,\max_{k\notin S}|c_k|)=o(|u|)$. In coordinates
+for $S$ the matrix differs from $\diag(1,u,0,0,0)$ by $O(\epsilon)$.
+The leading two-square block is invertible with inverse norm
+$O(1/|u|)$. The bottom Schur complement vanishes, with cross term
+$O(\epsilon^2/|u|)=o(\epsilon)$. Thus
+\[
+      t\pi_S H_i+tu\pi_S H_j+\sum_{k\notin S}c_k\pi_S z_k
+                          =o(\epsilon).
+\]
+By \eqref{eq:badtwo} the norm on the left is bounded below by a
+fixed positive multiple of $\epsilon$. This contradiction gives
+$d(R(t))\ge3$ for all small positive $t$.
+
+\paragraph{An ensemble at the same deformation.}
+For each triple of indices take the vectors of coefficients supported
+there with entries in $\{1,-1,2,-2\}$ on the triple. Their combinations
+at zero have rank three. In each case the six other projected products
+span the bottom two-square block. Fix four giving a basis. The
+derivative of the Schur complement in their coefficients is
+invertible, so the implicit function theorem continues each combination
+at rank three for small $t$.
+
+The sum of all the coefficient projectors at zero is a positive
+multiple of $I_9$ by sign and permutation symmetry. They span the
+real symmetric matrices. Sign averaging with two marked indices gives
+each off-diagonal pair, and changing one amplitude in the sign average
+gives the individual diagonal directions by subtraction. Thus a
+strictly positive representation of $I_9$ on a spanning list
+persists under the finite list of continuations, by correcting weights
+on a fixed basis. Applying the column map $c\mapsto\sum c_i\ket{Z_i(t)}$
+gives $\SN(R(t))\le3$. Independence persists, giving rank nine.
+Normalize by the trace.
+\end{proof}

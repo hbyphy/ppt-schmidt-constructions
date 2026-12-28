@@ -1,0 +1,12 @@
+python-flint 0.9.0 working bits 176
+Real Gram factors, conjugation involution with 8 fixed indices PASS
+X adjoint squared pseudoinverse norm [8.00716543555 +/- 3.32e-12] (0.0 s)
+Y adjoint squared pseudoinverse norm [8.00716586421 +/- 2.85e-12] (0.0 s)
+Gram residual, 112 product residuals and chart inverses PASS
+product Gram squared pseudoinverse norm [91.5469489286 +/- 1.61e-11] (0.0 s)
+augmented derivative squared pseudoinverse norm [778.217577357 +/- 4.55e-10] (1.1 s)
+X uniqueness squared pseudoinverse norm [490.135836262 +/- 3.17e-10] (1.2 s)
+X quintic minors squared pseudoinverse norm [7827.34889016 +/- 1.04e-9] (4.5 s)
+Y uniqueness squared pseudoinverse norm [465.303909982 +/- 3.94e-10] (4.6 s)
+Y quintic minors squared pseudoinverse norm [7340.55548717 +/- 2.50e-9] (7.8 s)
+All ball enclosures PASS.

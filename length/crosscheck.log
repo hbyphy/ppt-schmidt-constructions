@@ -1,0 +1,10 @@
+python-flint 0.9.0 precision 512
+six-rank14 real 161 196 inverse Gram trace [1.6638738223713e+31 +/- 2.97e+16]
+six-rank14 imag 147 196 inverse Gram trace [1.6389611984143e+31 +/- 9.67e+16]
+six-rank11 real 110 121 inverse Gram trace [2.1436477052365e+59 +/- 6.21e+44]
+six-rank11 imag 99 121 inverse Gram trace [2.8992253080753e+59 +/- 2.68e+45]
+six-dyadic real 161 196 inverse Gram trace [9.3418795571104e+16 +/- 68.0]
+six-dyadic imag 147 196 inverse Gram trace [1.1495076118883e+17 +/- 3.15e+3]
+trace101 real 81 81 inverse Gram trace [11274.117112068 +/- 3.33e-11]
+trace101 imag 72 81 inverse Gram trace [8988.1036380206 +/- 2.18e-11]
+All enclosure checks PASS.

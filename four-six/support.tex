@@ -1,0 +1,130 @@
+\section{The two ranges and their exposed rays}
+Let $v_j(s)$ be the vector of all ordinary degree-$j$ monomials in
+$s\in\C^8$, each taken once without a multinomial weight. For
+$Z\in\C^{8\times24}$ let
+\[
+ U_Z(s)_{ij}=\sum_{\nu=1}^8 s_\nu Z_{\nu,6i+j},
+ \qquad 0\le i<4,\quad 0\le j<6.
+\]
+Write $C_Z(s)$ for the 80 minors of order three of this matrix.
+The coefficient map $A(Z)$ is uniquely specified by
+\begin{equation}\label{eq:coeff}
+          A(Z)v_5(s)=v_2(s)\otimes C_Z(s),
+         \qquad A(Z)\in\C^{2880\times792}.
+\end{equation}
+The finite check gives a left inverse of norm below 256 for each
+of $A(X_0),A(Y_0)$.
+
+\begin{proposition}\label[proposition]{pr:support}
+For both corrected factors $Z$, every nonzero vector in
+$\Ran Z^\dagger$ has Schmidt rank at least three.
+\end{proposition}
+\begin{proof}
+Each entry of $A(Z)$ is a sum of at most 36 signed triple products,
+from six determinant terms and at most six assignments of variables
+to each term. Each factor has modulus at most four and changes by
+at most $r$ from its center value. Thus
+\[
+ \|A(Z)-A(Z_0)\|_\Fr\le\sqrt{2880\cdot792}\,36\cdot3\cdot16\,r
+       < 2^{22}r < 1/256.
+\]
+The coefficient map remains injective. A common zero of the minors
+has all quintic monomials zero and therefore $s=0$. The range
+$\Ran Z^\dagger$ is the conjugate of the row span. Conjugation
+preserves complex rank.
+\end{proof}
+This and \cref{th:wedge} give both equalities of Schmidt numbers and
+of minimum ranks after dividing $R$ by its trace.
+
+\paragraph{Uniqueness in each range.}
+For the first eight corrected zeros $u_i\otimes v_i$ of $Z$ set
+$B_i=Z(I_4\otimes v_i)$ and $C_i=Z(u_i\otimes I_6)$.
+Consider the linear map on complex eight-square matrices
+\[
+ \mathcal U_Z(H)=
+       \big(\tr H,(B_i^\dagger H C_i)_{i=1}^8\big).
+\]
+For the corresponding center factors and center products the two
+$193\times64$ maps have left inverses of norm below 256.
+Each $B_i,C_i$ has operator norm below eight and changes by less
+than $5\delta$. Therefore $\mathcal U_Z$ changes in operator norm
+by at most $\sqrt8\cdot80\delta<1/256$ for Frobenius norms on its
+domain and range. It remains injective.
+
+Any PPT operator supported in $\Ran Z^\dagger$ is $Z^\dagger H Z$
+for some positive $H$. The zeros of $Z$ are also kernel products
+of this operator, so the orthogonality rule \eqref{eq:swap} gives
+$B_i^\dagger H C_i=0$, as it does for $H=I$. Injectivity applied to
+$H-(\tr H)I/8$ proves that $H$ is scalar. The orthogonal projection
+onto $\ker Z$ exposes the ray in the PPT cone. This also verifies the
+strong extremality property studied in \cite{CD} without relying on a
+classification of extreme states.
+
+\paragraph{Dimension of the family.}
+At the constructed solution the derivative in \eqref{eq:aug} remains
+onto since it changes by at most $2r$. The zero set is locally a real
+manifold of dimension $824-576=248$. The correction lies strictly
+inside the chosen ball, so the two-sign argument forces $t=0$ in a
+relative neighborhood. The coefficient and uniqueness tests persist
+there. Each full-row-rank Gram factor is unique up to a left unitary,
+and local smooth sections exist by Cholesky factorization on a fixed
+invertible principal block. Factoring out the two unitary actions
+reduces dimension by $2\cdot8^2$. Normalization reduces it by one
+more, giving $119$. This proves \cref{th:main}.\hfill$\square$
+
+\section{Two rational witnesses and a full-rank example}
+The factors at the center give explicit witnesses even without
+iterating the contraction. For either $Z_0$ put
+\begin{equation}\label{eq:w}
+ \Pi_0=Z_0^\dagger(Z_0 Z_0^\dagger)^{-1}Z_0,\qquad
+ W_{Z_0}=(1-2^{-25})I-\Pi_0 .
+\end{equation}
+All entries are Gaussian rational.
+
+\begin{corollary}
+Both $W_{Z_0}$ are strictly $2$-block positive and indecomposable.
+They have eight negative eigenvalues, the largest possible number.
+For $\tau=2^{-27}$ the state proportional to
+$R_{\rm rat}=X_0^\dagger X_0+\tau I$ and its partial transpose are
+positive definite with Schmidt numbers exactly three.
+\end{corollary}
+\begin{proof}
+Take $\|s\|=1$. By the multinomial theorem
+$\|v_5(s)\|\ge 1/\sqrt{120}$ and $\|v_2(s)\|\le1$.
+Equation \eqref{eq:coeff} gives $\|C_{Z_0}(s)\|\ge 1/(256\sqrt{120})$.
+As $\|Z_0\|_{\op}<9/8$, the matrix $V=U_{Z_0}(s)/\|U_{Z_0}(s)\|_\Fr$
+satisfies
+\[
+       \|\textstyle\bigwedge^3 V\|_\Fr
+          \ge ((9/8)^3\cdot256\sqrt{120})^{-1}>2^{-12}.
+\]
+For decreasing singular values $\sigma_j$ of $V$ the square on
+the left is $\sum_{i<j<k}\sigma_i^2\sigma_j^2\sigma_k^2
+\le\sum_{k\ge3}\sigma_k^2$, by grouping according to the largest
+index and using $\sum_i\sigma_i^2=1$. Thus the squared overlap of
+any unit vector in $\Ran\Pi_0$ with any unit vector $v$ of Schmidt
+rank at most two is below $1-2^{-24}$. Taking the maximum over
+the first vector shows $\|\Pi_0 v\|^2\le1-2^{-24}$. This proves
+strict $2$-block positivity. A negative subspace must avoid these
+ranks, so has dimension at most eight \cite{CMW08}.
+
+The transpose of $R_{\rm rat}$ differs from
+$Y_0^\dagger Y_0+\tau I$ by less than $2^{-45}$ in Frobenius norm.
+It is positive definite. On the corresponding side each witness
+has unnormalized expectation at most
+\[
+           16\tau+\sqrt{24}\,2^{-45}-7\cdot2^{-25}<0.
+\]
+Hence neither is a sum of a positive matrix and the partial
+transpose of a positive matrix. The lower bounds on Schmidt numbers
+follow.
+
+For the upper bounds, $\|X_0^\dagger X_0-X^\dagger X\|_\Fr
+\le (6+r)r<2^{-32}$. Expand this difference in tensor products of
+Frobenius-orthonormal Hermitian bases. Its coefficients have absolute
+sum at most $24\cdot2^{-32}<\tau$. The local basis elements have
+operator norm at most one, so each $I\pm A\otimes B$ for a pair of
+basis elements is nonnegative in a product eigenbasis. It follows
+that $R_{\rm rat}-R$ is separable. Both upper bounds now follow by
+addition and \cref{th:main}.
+\end{proof}

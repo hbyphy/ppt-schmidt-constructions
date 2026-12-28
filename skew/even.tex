@@ -1,0 +1,180 @@
+\section{An analytic construction in every even dimension}\label{sec:even}
+A rank bound for ordinary complex matrices explains why the two
+mechanisms in the construction can be added.
+
+\begin{lemma}\label[lemma]{le:skew}
+Let $A,C$ be square, $C=C\T$, and put
+$X=\left(\begin{smallmatrix}A&B\T\\B&C\end{smallmatrix}\right)$,
+$D=[B\ C]$. Then
+\begin{equation}\label{eq:rank}
+             \rank X\ \ge\ \rank D+\tfrac12\rank(A-A\T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $L$ so that the rows of $[A\ B\T]-LD$ are in a fixed
+complement of the row space of $D$. The residual has rank
+$\rank X-\rank D$. Right multiplication by $[I,-L]\T$ cannot
+increase that rank. The result
+$E=[I,-L]X[I,-L]\T$ satisfies $E-E\T=A-A\T$. Now
+$\rank(E-E\T)\le2\rank E$.
+\end{proof}
+
+For invertible $C$ this is sharp if the symmetric part of $A$ is
+free. In fact $A=B\T C^{-1}B+T$ works with $T-T\T$ equal to the
+prescribed alternating form and $\rank T$ half its rank. Reduce
+that form to two-dimensional blocks by congruence to obtain $T$.
+In particular an odd-dimensional skew block loses a unit relative
+to rounding its half-dimension up.
+
+\subsection{A seed with a two-minor test}
+Let $d\ge4$ be even and $m=d-4$. Introduce the eight coordinates
+$y=(a,b,c,g,h,u,v,w)\T$ and form
+\begin{equation}\label{eq:seed}
+ X(y)=\begin{pmatrix}
+ u&v+a/4&a&b\\
+ v-a/4&w&b&c\\
+ a&b&c&g\\
+ b&c&g&h
+ \end{pmatrix},\qquad
+ V=\diag(8,2,1,2,8,512,256,512)+\tfrac32(E_{04}+E_{40}).
+\end{equation}
+In the extra $m$ levels let
+$T=\sum_{j=0}^{m/2-1}E_{2j,2j+1}$. Define the linear map
+$F_d y=\ket{X(y)\oplus aT/64}$. Let $N_m=I+\sw_m$ on the extra
+levels tensored with themselves, where $\sw_m$ swaps the two
+factors. Regard this operator as zero on the remaining cells.
+Our unnormalized state is
+\begin{equation}\label{eq:even}
+ R_d=F_dVF_d^*+\tfrac14\sum_{i<4,\ 4\le j<d}P_{E_{ij}+E_{ji}}
+                   +5N_m .
+\end{equation}
+If $m=0$ all extra terms are absent. The three ranges are linearly
+independent, since the first is injectively read from the leading
+four-square block. Thus
+\begin{align}
+ \rank R_d&=8+4m+m(m+1)/2,\nonumber\\
+ t=\tr R_d&=1576+m/1024+2m+5m(m+1).\label{eq:trace}
+\end{align}
+The trace follows by summing the squared norms, including
+$\|T\|_{\HS}^2=m/2$.
+
+Write $Y$ for any coefficient matrix in the support of $R_d$.
+It has leading block $X(y)$, symmetric cross entries, and lower
+block $aT/64$ plus an arbitrary symmetric matrix. Use rows and
+columns $2,3$ as the last two indices in \cref{le:skew} by a
+simultaneous permutation. The corresponding two rows $D$ contain
+the band
+\[
+              \begin{pmatrix}a&b&c&g\\ b&c&g&h\end{pmatrix}.
+\]
+Consider the Hermitian form $q(Y)=|c|^2-\operatorname{Re}(a\bar h)$.
+Two minors of this band sum to
+$(ah-bg)+(bg-c^2)=ah-c^2$. In particular $\rank D\le1$ forces
+$|a|\,|h|=|c|^2$ and $q(Y)\ge0$. If $q(Y)<0$, then $\rank D=2$
+and $a\ne0$. The skew part $A-A\T$ on the complementary indices is
+\[
+                  (a/2)J\ \oplus\ (a/64)(T-T\T),
+\]
+of rank $d-2$. Hence $\rank Y\ge d/2+1$ by \cref{eq:rank}. In
+every decomposition of $R_d$ the sum of $q$ is
+$V_{22}-V_{04}=-1/2$. At least one column must have this large rank.
+
+For the reverse inequality use the following decomposition of $V$.
+Each displayed assignment denotes a column $y$ with unspecified
+entries zero. As before, $\omega$ takes the four fourth roots of unity.
+\[
+\begin{array}{c|c|c}
+  \text{coordinates}&\text{weight per column}&\rank X(y)\\\hline
+  a=1,\ h=1&19/4&3\\
+  a=1,\ h=-1&13/4&3\\
+  b=1,\ g=\omega,\ v=\bar\omega&1/2&2\\
+  c=1&1&3\\
+  u=1\ \text{or}\ w=1&512&1\\
+  v=1&254&2
+\end{array}
+\]
+The only surviving off-diagonal covariance is $V_{04}=V_{40}=3/2$.
+The extension adds at most $m/2$ to each column rank. The symmetric
+noise consists of diagonal units and symmetric pairs of rank at most
+two. This proves $\SN(R_d)=d/2+1$.
+
+\subsection{An analytic certificate for the partial transpose}
+Let $O=\C^4$ and $U=\C^m$. After partial transposition the cells
+$(O\otimes U)\oplus(U\otimes O)$ decouple from
+$(O\otimes O)\oplus(U\otimes U)$. We prove strict positivity and
+membership of $\Co_2$ on each sector.
+
+\paragraph{The old cell.}
+Set $G=R_4^\Gamma$, $D_0=\sum_{i<4}P_{E_{ii}}$. For the
+$16$ by $16$ matrix $L=G-D_0/8$ use in row-major order
+\[
+ r=(6,2,39,171,2,4,102,150,39,102,180,185,171,150,185,49)\T .
+\]
+Direct substitution in \cref{eq:seed} gives the row slacks
+$8(L_{ii}r_i-\sum_{j\ne i}|L_{ij}|r_j)$ as
+\[
+ (826,520,64,66,520,844,56,63,64,56,28,60,66,63,60,79)\T .
+\]
+They are all positive. Thus $L\succ0$ and $L\in\Co_2$ by the
+two-coordinate argument in \cref{sec:six}. This settles $m=0$.
+Assume $m>0$ below.
+
+\paragraph{The two mixed cells.}
+Their diagonal blocks are both $I/4$. Permute the second cell
+to put its old index first. The coupling is $M\otimes T\T/64$,
+where $M$ is the cross moment of $X$ with $a$, namely
+\[
+       \ket M=F_4 V e_0,\qquad \|M\|_{\HS}^2=553/4<256 .
+\]
+Indeed, the entry from $(i,l)$ to $(k,j)$ with $i,j$ old and
+$k,l$ new is $M_{ij}T_{kl}/64$. The coupling has norm strictly
+less than $1/4$. Use tensor products of singular vector bases of
+the two factors. Both the left and the right singular vectors,
+after the permutation is undone, are product vectors. In these
+bases each singular value gives a positive definite two-square
+block, hence a sum of projectors on combinations of just two
+product vectors. This proves the assertion on the mixed cells.
+
+\paragraph{The two diagonal cells.}
+Write $\Omega_s=\ket{I_s}$ and $H_m=N_m^\Gamma=I+P_{I_m}$.
+The block matrix here is
+\begin{equation}\label{eq:pt}
+ \begin{pmatrix}
+    G&\Omega_4\Omega_m^*/4\\
+    \Omega_m\Omega_4^*/4& 5H_m+P_T^\Gamma/512
+ \end{pmatrix}.
+\end{equation}
+The cross term comes from the symmetric pairs in \cref{eq:even},
+and $8/64^2=1/512$. For a Haar unit vector $x\in\C^m$ let
+$P=xx^*$. Then
+\begin{equation}\label{eq:haar}
+ \mathbb E P=I_m/m,\qquad \mathbb E P_{P}=H_m/[m(m+1)] .
+\end{equation}
+The second identity follows by partially transposing the second
+moment of $x\otimes x$, which is the normalized symmetric projector
+by unitary invariance. These averages belong to the same finite
+convex hulls by compactness and Carathéodory's theorem.
+
+For each $i<4$ take the average of projectors on
+$\ket{ii}+2m\ket P$ with weight $1/8$. These vectors have Schmidt
+rank at most two. The four averages supply $D_0/8$ and exactly
+the displayed coupling. They consume $2mH_m/(m+1)$ in the lower
+block. Thus the remainder in the old cell is $L$ and the one in
+the new cell is
+\[
+       \lambda H_m+P_T^\Gamma/512,\qquad
+       \lambda=5-2m/(m+1)>3 .
+\]
+To see that $I/2+P_{I_m}$ belongs to $\Co_2$, use independent
+copies $P,P'$ in \cref{eq:haar}. Multiplying $\mathbb E P_{P+P'}$
+by $m(m+1)/2$ gives $I+(2+1/m)P_{I_m}$. A positive rescaling
+and addition of a nonnegative multiple of $I$ give the desired
+operator. It now suffices to treat
+$(\lambda/2)I+P_T^\Gamma/512$. The latter perturbation is a
+symmetric partial permutation divided by $512$, since $T$ has
+at most one nonzero entry in each row and column. Strict diagonal
+dominance finishes the argument.
+
+This proves $R_d^\Gamma\succ0$ and $\SN(R_d^\Gamma)\le2$.
+Separability of $R_d^\Gamma$ would imply separability of $R_d$.
+Thus the normalized state $\rho_d=R_d/t$ has the claimed pair.

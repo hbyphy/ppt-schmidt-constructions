@@ -1,0 +1,11 @@
+X adjoint (24, 8) integer checks PASS preconditioner norm < 3 residual (millionths) < 12
+Y adjoint (24, 8) integer checks PASS preconditioner norm < 3 residual (millionths) < 13
+Gram mismatch below 2^-45 in Frobenius norm
+112 product charts, norms and residuals PASS
+product Gram (56, 56) integer checks PASS preconditioner norm < 10 residual (millionths) < 70
+augmented derivative transpose (824, 576) integer checks PASS preconditioner norm < 28 residual (millionths) < 764
+X uniqueness (193, 64) integer checks PASS preconditioner norm < 23 residual (millionths) < 58
+Y uniqueness (193, 64) integer checks PASS preconditioner norm < 23 residual (millionths) < 58
+X quintic minors (2880, 792) integer checks PASS preconditioner norm < 78 residual (millionths) < 1137
+Y quintic minors (2880, 792) integer checks PASS preconditioner norm < 74 residual (millionths) < 1123
+PASS. All finite inequalities in PROOF.md hold.

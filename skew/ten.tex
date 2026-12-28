@@ -1,0 +1,155 @@
+\section{Two explicit certificates on nine and ten levels}\label{sec:ten}
+We now remove the unspecified parameters of \cref{th:pivot} in
+two cases. These examples use only a small subset of the exterior
+equations, together with the relations for a decomposable exterior
+vector. The proof does not use the sufficiency part of
+\cref{th:border}.
+
+\begin{proposition}\label[proposition]{prop:ten}
+For $d=9,10$ the following states have ranks $(2d-1,d^2)$ and
+Schmidt numbers $(d-3,2)$. Set $p=d-2$, $N=2^{12}$,
+$\tau=2^{-384}$ and $L=2d-1$. Use the length-$L$ covariance
+$V$ and $z$ of \cref{sec:wr}. Let $A$ be a $p$ by $p$ matrix of
+ones on the following positions and zeros elsewhere,
+\[
+ \begin{array}{c|l}
+   d&\operatorname{supp} A\\\hline
+   9 &(1,3),(2,0),(3,5),(6,4)\\
+  10 &(2,0),(2,7),(3,2),(4,6),(5,3),(7,1).
+ \end{array}
+\]
+Embed $A$ into the trailing square of order $p$, writing
+$\widehat A=0_2\oplus A$. Take $R=FVF^*$ with $Fy=\ket{X(y)}$,
+\[
+          X(y)_{ij}=y_{i+j}+ (z/N)\tau^{2d-2-i-j}\widehat A_{ij}.
+\]
+The state is $R/\tr R$.
+\end{proposition}
+
+\paragraph{Exterior coefficients.}
+Let $e_i$ extract coefficient $i$ of a polynomial. Define $R_p(A)$
+with columns indexed by increasing four-subsets. Its rows are the
+coefficient vectors of the following four-forms,
+\begin{align*}
+ &\left(\sum_{ij} A_{ij} e_i\wedge e_j\right)
+                   \wedge e_s\wedge e_t,\qquad s<t,\\
+ &\left(\sum_{ij}\sum_{\substack{0\le v\le l\\j+1+v<p}}
+ A_{ij}\, e_i\wedge e_{j+1+v}\wedge e_{l-v}\right)\wedge e_s,
+                                      \qquad 0\le l\le p-2 .
+\end{align*}
+The second row family is obtained by expanding
+\cref{eq:triple} with $w=1$ in $u^l$. The divided difference
+of $x^b$ and the constant one gives $\sum_{v=0}^{b-1}x^{b-1-v}u^v$.
+Thus a left kernel four-plane for a sum of a Hankel matrix and a
+nonzero multiple of $A$ has Pl\"ucker vector $x$ satisfying
+$R_p(A)x=0$.
+
+The restriction of $R_d(\widehat A)$ to columns with indices all at
+least two contains every row of $R_p(A)$ after subtracting two from
+the indices. For triples take coefficient $l+2$ and the trailing
+single coordinate. Each row of $R_d(\widehat A)$ has absolute sum
+at most 60, since each of at most six support entries contributes
+at most $d$ terms.
+
+\paragraph{Finite obstruction.}
+For either support above, every decomposable $x$ with
+$\|x\|_\infty=1$ satisfies
+\begin{equation}\label{eq:plgap}
+                         \|R_p(A)x\|_\infty>2^{-28}.
+\end{equation}
+Here are the exact elimination checks, with all maxima of row
+sums taken in absolute value,
+\[
+\begin{array}{c|c|r|r|r}
+ p &\text{matrix size}&\text{rank}&
+ \text{largest row sum of elimination}&\text{free coordinates}\\\hline
+ 7&63\times35&35&13&0\\
+ 8&84\times70&60&36&10.
+\end{array}
+\]
+Use Gauss--Jordan elimination in increasing column order with the
+first available nonzero pivot. The row order is the displayed order
+of the two families and lexicographic within each family. Track row
+operations on the identity and keep its rows corresponding to nonzero
+reduced rows. Thus for every $x$ the unique kernel vector $x'$ with
+the same free coordinates satisfies
+$\|x-x'\|_\infty\le36\|R_p(A)x\|_\infty$. This suffices for $p=7$.
+
+For $p=8$ write $x'=Kw$ in terms of the ten free coordinates.
+With alternating index conventions, the equations
+\[
+        P_{I,J}(x)=\sum_{t=0}^4(-1)^t x_{I,j_t}\,x_{J\setminus j_t}=0,
+        \qquad |I|=3,\qquad J=\{j_0<\cdots<j_4\}
+\]
+hold for every decomposable $x$ by alternating minors.
+Take the coefficient rows of $P_{I,J}(Kw)$ on the 55 monomials
+$w_s w_t$, $s\le t$. Scanning the pairs $I,J$ lexicographically
+and retaining rows independent modulo 10007 gives a square matrix
+whose \emph{rational} inverse has maximum row sum $8270/7<2048$.
+The row indices and exact computation are supplied in
+\texttt{exterior/exterior-10.json} and \texttt{exterior/verify.py}.
+The prime is used only to select the rows.
+
+If \cref{eq:plgap} failed, $\eta=\|x-x'\|_\infty\le36\cdot2^{-28}$.
+Each $|P_{I,J}(x')|$ is at most $15\eta$ since there are five
+products and $\|x'\|_\infty<2$. Hence
+$\|w\|_\infty^2\le2048\cdot15\eta<1/128$.
+The maximum absolute row sum of the reduced kernel basis $K$
+is eight by the same elimination. Thus
+$\|x'\|_\infty^2\le64\|w\|_\infty^2<1/2$, contradicting
+$\|x'\|_\infty\ge1-\eta$.
+
+\paragraph{From the support to the certificate.}
+Suppose the state has Schmidt number at most $d-4$. Every
+anti-diagonal has an unmodified entry, so $F$ is injective.
+Pull back a low-rank decomposition to covariance $V$ and normalize
+its nonzero columns to $y^*V^{-1}y=1$ with separate weights.
+These weights sum to $L$. The total cost is less than $-L$ by
+\cref{sec:wr}. Some column has $q(y)<-1$, so $z\ne0$.
+It satisfies $|y_i|\le\sqrt{V_{ii}}$. The direct checks
+in \texttt{exterior/state.py} give
+\[
+ |y_i|<2^{50}\ (i\le4),\qquad
+ \tau^{i-2}|y_{i+j}|<2^{182}\quad(2\le i<d,\ 0\le j<4).
+\]
+For $G=(y_{i+j})_{0\le i<2,0\le j<4}$ it follows that
+\begin{equation}\label{eq:lowband}
+         \|u\T G\|_\infty\ge 2^{-70}\|u\|_\infty .
+\end{equation}
+Otherwise normalize $\|u\|_\infty=1$. Using the larger coefficient
+to solve the adjacent scalar equations forward or backward makes
+the five entries exactly geometric, allowing either endpoint.
+Keep the starting entry fixed. Each new error is at most the old
+one plus $2^{-70}$, so no entry changes by more than $2^{-68}$.
+The cost changes by less than one since the absolute coefficient
+sum is below $2^{10}$ and all five entries are below $2^{50}$ in
+modulus. This contradicts nonnegativity on the geometric cone.
+
+Scale rows and columns of $X$ by $\tau^i,\tau^j$. The matrix becomes
+Hankel plus $\tau^{2d-2}(z/N)\widehat A$. Choose four independent
+left kernel vectors as the rows of $U$, making a largest absolute
+four-minor into the identity by row operations. Then every entry
+has modulus at most one by Cramer's rule and the Pl\"ucker vector
+has maximum norm one. For each row $v$ the equations in the first
+four columns, divided by $\tau^j$, give
+\[
+            \|(v_0,\tau v_1)G\|_\infty\le 2^{186}\tau^2 .
+\]
+Indeed at most eight Hankel terms are each bounded by
+$2^{182}\tau^2$, and $|z|\le31\cdot2^{50}$ makes the extra
+terms smaller than the remaining allowance. By \cref{eq:lowband},
+$|v_0|,|v_1|\le 2^{256}\tau=2^{-128}$. Thus the discarded
+four-minors, containing column zero or one, have modulus at most
+$24\cdot2^{-128}$. The retained minors form a decomposable vector
+$x$ of maximum norm one. Restrict the exact equations
+$R_d(\widehat A)$ to the retained columns to obtain
+$\|R_p(A)x\|_\infty\le60\cdot24\cdot2^{-128}$,
+contradicting \cref{eq:plgap}.
+
+Finally the correction has at most $d-5$ nonzero rows, so the
+ensemble of \cref{sec:wr} gives the upper bound $d-3$.
+The exact corner completions and scaled residual tests in
+\texttt{exterior/state.py} have slack above $1/20$ in both cases.
+They prove positive definite partial transpose of Schmidt number
+two. This proves \cref{prop:ten}.
+\hfill$\square$

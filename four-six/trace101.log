@@ -1,0 +1,7 @@
+Nine integer columns, trace 101 and partial transpose invariance PASS
+Dual quotient dimensions in degrees 4..7 over F_5 [45, 9, 1, 0]
+All nonzero complex range vectors have rank at least three.
+Nine pivot determinants above 1/4 in modulus, inverse multiplier norm below 107
+Squared residual of Jacobian times multiplier below 1/4
+Polynomial residual below 2^-60. Contraction at radius 2^-42 PASS.
+A nine-term real rank-three ensemble exists by the stated contraction.

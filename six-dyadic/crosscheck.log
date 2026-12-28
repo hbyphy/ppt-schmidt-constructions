@@ -1,0 +1,6 @@
+Both physical ranks and PSD tests pass. Trace 131072
+Exact PT determinant 267789259650637767314491368572580253840340282529890233927734375
+Second positive scaling by exact elimination, minimum 59842327162746760386607334504334135684825286041643721/3526802586336124083273666408140001868991199968431988251
+Independently reconstructed witness expectation -1/262144
+Residual coordinate ranks [1, 2, 2, 4, 1, 4, 2, 4, 2, 1, 2, 1]
+PASS

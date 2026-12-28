@@ -1,0 +1,75 @@
+\section{Independent checks and scope}
+For the rank-eleven state, the folder \texttt{six-rank11/} contains
+the two integer arrays, normalizing trace and remaining rational
+weights. Its \texttt{verify.py} uses only the Python standard library.
+It checks all order-five minors of the ensemble columns and the
+covariance, reducing the two signs of each square root in a quadratic
+algebra. A second script, \texttt{crosscheck.py}, reads the integer
+files, eliminates both physical matrices, tests the support equations,
+solves for a different positive scaling and reconstructs the ensemble
+directly in the physical space.
+
+For the rank-fourteen state, the file \texttt{six-rank14/numerator.csv}
+is a $36$ by $36$ integer matrix, indexed by $6i+j$. Its trace and
+the exact normalized state are included separately. Running
+\texttt{verify.py} in that folder requires only Python~3. The
+lower bound uses the two rank implications and the three moments.
+No ensemble proposed for an upper bound enters that argument.
+The rational ensemble on the transposed side was discovered by
+numerical optimization and is verified independently of that search.
+
+For \cref{sec:dyadic}, \texttt{six-dyadic/verify.py} checks the
+36 scaling inequalities and the 1152 fifth-order minors of the
+ensemble over the eighth cyclotomic field. Its companion rebuilds
+the witness directly from the supplied integer matrix.
+
+For \cref{sec:quartic}, the three rational matrices in
+\texttt{quartic/} are checked against the same numerators by
+\texttt{verify.py} and \texttt{crosscheck.py}. The note
+\texttt{CROPS.md} and the checks in \texttt{crops.py} include the
+case of the rank-eleven range.
+
+For \cref{th:wr} the file \texttt{wronskian/verify.py} checks
+the explicit choices $N=2^{20}$ for $m=4,5,6,7,8,10$. The final
+scaled residual slacks exceed $1/20$. The independent script
+\texttt{corner.py} derives the low moments and checks the sextic
+and both blocks of the limiting transpose. The general lower bound
+in \cref{th:pivot} uses a limiting argument and has no numerical
+assumption.
+
+For \cref{prop:ten}, \texttt{exterior/crosscheck.py} independently
+obtains the exterior coefficients by interpolation and verifies both
+eliminations over the rationals. The two state matrices can be
+reconstructed by the function \texttt{build} in \texttt{exterior/state.py}.
+
+The ordered projections in \cref{eq:staircase} are checked in
+\texttt{wronskian/crop.py}. For \cref{th:odd} the seven-level
+choice $N=2^{20}$ is verified in \texttt{wronskian/seven.py}.
+The independent symbolic computation in
+\texttt{wronskian/seven\_identity.py} performs the two changes
+of variables and checks the skew parts exactly.
+
+For the even-dimensional construction \texttt{even.py} checks
+the seed slacks, cross norm, ensembles and partial transpose pivots
+in dimensions four, six and eight using exact algebra. The proof in
+\cref{sec:even} includes all dimension-independent steps, so these
+checks are optional.
+
+For \cref{th:jl} the folder \texttt{support-lift/} specifies
+$(m,n,k,s)$, the two polynomial lists, prime, integer deformation
+parameter and exact positivity margins. The certificates include
+$(5,5,3,9)$, $(5,10,4,14)$ and $(13,13,9,25)$ where the dimension
+inequality is tight. The second implementation uses evaluations
+and interpolation in place of coefficient convolution.
+For $4$ by $6$ at $k=3$ the cutoffs are $9>8$. The rank-eight
+question in \cite[Sec.~IV]{SA} therefore concerns singular
+partial transpose and falls outside this criterion. The companion
+note in \texttt{four-six/} treats that question by simultaneous
+Gram factors and also gives a transpose-invariant example on five
+by five.
+
+\smallskip
+\noindent\textit{Status.}
+This preprint was developed with AI assistance and awaits
+independent mathematical review. The comparisons concern the
+specific cited bounds. They do not establish publication priority.

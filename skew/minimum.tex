@@ -1,0 +1,133 @@
+\section{Two overlapping completions at minimum rank}\label{sec:min}
+Let $N=8$. In coordinates $y=(t,u,f,g,a,b,c,d,e,l,r)\T$ define
+\begin{equation}\label{eq:eleven}
+ X(y)=\begin{pmatrix}
+  t&u+a/N&f&g&a&b\\
+  u&f/N&g-a/N&a/N&b&c\\
+  f&g-a/N&a&b&c&d\\
+  g&a/N&b&c&d&e\\
+  a&b&c&d&e/N&l\\
+  b&c&d&e&l&r
+ \end{pmatrix},\qquad Fy=\ket{X(y)}.
+\end{equation}
+Let
+\[
+ p=(18,12,8,4,2,0,0,1,4,7,18),\qquad
+ V=\diag(N^{2p_j})+\tfrac98(E_{ae}+E_{ea}),\qquad R=FVF^* .
+\]
+The matrix units use the variable labels. The nontrivial
+two-square block of $V$ is positive definite. The coordinates
+can be read off $X(y)$, so $R$ is positive of rank eleven.
+The state is $R/\tr R$. For comparison with the supplied array,
+$512R$ is integral with trace
+$332306998951064671799396109042095616$.
+
+\subsection{A support inequality}
+Write $X=\left(\begin{smallmatrix}T&Z\T\\Z&H\end{smallmatrix}\right)$
+in block sizes two and four. The lower block $H$ is symmetric.
+Suppose $\rank X\le3$ and $a\ne0$. If the bottom four rows have
+rank three, the top two are combinations of them, say
+$[T\ Z\T]=L[Z\ H]$. This gives $T=LHL\T$, contradicting
+$T_{01}-T_{10}=a/N$. Thus the last four rows have rank at most
+two. Their first four columns form
+\[
+ \begin{pmatrix} A&B\\B&C\end{pmatrix},\qquad
+ A=\begin{pmatrix}f&g-a/N\\g&a/N\end{pmatrix},\qquad
+ [B\ C]=\begin{pmatrix}a&b&c&d\\ b&c&d&e\end{pmatrix}.
+\]
+If $[B\ C]$ has rank two then $[A\ B]=L'[B\ C]$ and
+$A=L'C(L')\T$, another contradiction. Therefore the band has
+rank at most one. Two minors give $(ae-bd)+(bd-c^2)=0$.
+
+It follows in both cases $a=0$ and $a\ne0$ that
+\[
+       \rank X(y)\le3\quad\Longrightarrow\quad
+       q(y)=|c|^2-\operatorname{Re}(a\bar e)\ge0 .
+\]
+In every decomposition of $R$, all pure columns are orthogonal
+to $\ker R$ by positivity. They can thus be written as $Fy_j$.
+A left inverse of $F$ gives $\sum_j y_jy_j^*=V$. Yet the sum of
+$q(y_j)$ equals $1-9/8=-1/8$. This proves $\SN(R)\ge4$.
+
+\subsection{A diagonal scaling of the transpose}
+Let $w_{ij}=N^{-H_{ij}}$ with
+\[
+ H=\begin{pmatrix}
+ 18&12&8&4&2&0\\
+ 12&7&4&1&0&0\\
+ 8&4&2&0&0&1\\
+ 4&1&0&0&1&4\\
+ 2&0&0&1&3&7\\
+ 0&0&1&4&7&18
+ \end{pmatrix}.
+\]
+Write $x_{ij}$ for the row of $F$ corresponding to entry $ij$.
+For $S=\diag(w)R^\Gamma\diag(w)$, direct substitution yields
+\[
+ \min_i S_{ii}=1,\qquad
+ \max_{i,j} w_{ij}\!\!\sum_{(k,l)\ne(i,j)}
+         w_{kl}|x_{il}V x_{kj}^*|=\frac{8709}{16384}<\frac23 .
+\]
+The second expression is the maximum absolute off-diagonal row
+sum. The 36 rational sums are supplied in the verification log.
+For each nonzero entry $b$ above the diagonal of $S$ in positions
+$\alpha,\beta$, subtract the projector on
+$e_\alpha+\operatorname{sgn}(b)e_\beta$ with weight $|b|$.
+The remaining diagonal is strictly positive. Scaling back
+preserves the support of each column on at most two product
+basis positions. Thus $R^\Gamma\succ0$ and $R^\Gamma\in\Co_2$.
+It cannot be separable because the original state is entangled.
+
+This also establishes minimality of the operator rank under the
+strict transpose condition. A kernel of projective dimension at
+least 25 in $\mathbb P^{35}$ meets the product variety of dimension
+ten. A product in the kernel gives a zero quadratic value on the
+transpose after conjugating the Bob factor.
+
+\subsection{An exact ensemble of length 39}
+Let $A=64$ and $\lambda=17/24$. Unspecified coordinates of each
+column are zero. A column $y$ of weight $w$ contributes $wyy^*$
+to $V$ and $wP_{X(y)}$ to $R$.
+
+Choose a pair $(j,h)$ from
+$(1,16),(4,-81),(16,69),(64,-4)$ with probabilities $|h|/170$.
+Conditional on it, let $\chi=\operatorname{sgn}(h),\mathrm i,-\mathrm i$
+with respective probabilities $1/2,1/4,1/4$. Set
+\[
+ a=A,\quad e=\lambda j\chi/A,\quad c^2=ae/N,\quad
+      f=A^2/c,\quad t=A^3/c^2,\quad r=e^2/c .
+\]
+Take the two square roots with equal weight. These are the first
+24 terms. Remove row and column 1 of \cref{eq:eleven}. On indices
+$0,2,4$ and $3,5$ the remainder splits into the rank-one blocks
+$(f,a,c)\T(f,a,c)/a$ and $(c,e)\T(c,e)/c$. Restoring the row and
+column adds at most two to the rank.
+
+The two signs kill the cross terms between $(t,a,e)$ and $(f,c,r)$.
+The remaining cancellations use $\mathbb E(\chi^2\mid j)=0$ and
+\[
+    \sum h/j=\sum h=\sum hj^2=0,\qquad
+    \sum hj=540,\qquad \sum |h|j=1700 .
+\]
+In particular the only nonzero cross moment up to conjugation is
+$\mathbb E(a\bar e)=\lambda\,540/340=9/8$. The variances used at
+$a,c$ are $A^2,85/96$ respectively.
+
+For each fourth root of unity $\omega$ take two more columns:
+\[
+ \begin{array}{c|l}
+ \text{weight}&\text{coordinates}\\\hline
+ 1/4 & b=1,\quad d=8\omega,\quad g=1/d,\quad l=d^2\\
+ 11/384 & c=1,\quad f=8\bar\omega,\quad r=\omega
+ \end{array}
+\]
+In the first row the two off-diagonal parity blocks have last row
+$d$ times the middle row, with the diagonal blocks zero. In the
+second row the two parity-diagonal blocks have rank two and the
+off-diagonal blocks vanish. The phase sums clear all cross terms.
+This exhausts $b,c,d$. The remaining weights are the residual
+diagonal entries of $V$ on $t,u,f,g,e,l,r$. They are positive by
+substitution. In the first group, for example, $|c|>1/4$, $|c|<3$
+and $|e|<1$, so even the largest possible values of $|t|^2,|f|^2$
+and $|r|^2$ fit with room to spare. The corresponding seven coordinate
+matrices have ranks $1,2,3,4,3,2,1$. This proves $\SN(R)=4$.

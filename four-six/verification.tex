@@ -1,0 +1,94 @@
+\section{The finite verification}\label{sec:data}
+The companion file \texttt{example.json} contains four arrays labelled
+\texttt{X}, \texttt{Y}, \texttt{a} and \texttt{b} of respective sizes
+$8\times24$, $8\times24$, $56\times4$ and $56\times6$. Each entry
+is an integer pair $[p,q]$ representing $(p+iq)/2^{52}$. The rows
+of the last two arrays are the product factors. The SHA-256 digest is
+\begin{center}\footnotesize\ttfamily
+4b9aa7000c474bb571857f03cb22168aced6e5bcb19ca068225cb547f8fe0232
+\end{center}
+The file is part of the proof. Both programs read it directly.
+
+\paragraph{Integer check.}
+The program \texttt{verify.py} computes the norm and residual tests in
+\cref{sec:cor} with unbounded integers. For every tall matrix $A$
+to be checked it rounds the real and imaginary components to
+denominator $2^{26}$, obtaining $T$. Then
+$\|A-T\|_\Fr<2^{-14}$ since $\sqrt{2\cdot2880\cdot792}<2^{12}$.
+A numerical linear solve proposes a left multiplier $B$ of denominator
+$2^{18}$. Only the following exact integer checks enter the proof,
+\[
+       \|T\|_\Fr<512,\qquad\|B\|_\Fr<128,\qquad
+                         \|BT-I\|_\Fr<1/16 .
+\]
+They imply $\|BA-I\|_{\op}<1/16+128\cdot2^{-14}<1/2$.
+Consequently $(BA)^{-1}B$ is a left inverse of norm below 256.
+Each real dot product of the integer numerators has absolute term
+sum below $512\cdot128\cdot 2^{44}=2^{60}$ by Cauchy--Schwarz.
+Two such sums and $2^{44}$ fit in signed 64 bits. Sums of squares
+are accumulated in unbounded integers. The floating-point solve
+is dispensable if any other successful multipliers are provided.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Matrix & Size & $\|B\|_\Fr$ below & $10^6\|BT-I\|_\Fr$ below\\
+\hline
+$X_0^\dagger,\ Y_0^\dagger$ & $24\times8$ & 3, 3 & 12, 13\\
+$G$ & $56\times56$ & 10 & 70\\
+$J\T$ & $824\times576$ & 28 & 764\\
+Uniqueness, $X_0,\ Y_0$ & $193\times64$ & 23, 23 & 58, 58\\
+Quintics, $X_0,\ Y_0$ & $2880\times792$ & 78, 74 & 1137, 1123\\
+\hline
+\end{tabular}
+\end{center}
+The same three inequalities are checked for the $112$ square
+chart derivatives. All coordinate selections use the first largest
+component in case of ties.
+
+\paragraph{Independent check.}
+The program \texttt{crosscheck.py} works at 176 bits using
+\texttt{python-flint} and ball arithmetic \cite{Arb}. It builds
+the cubic coefficients by polarized determinant evaluations, whereas
+the first program convolves linear coefficients. It encloses the
+trace of $(A^\dagger A)^{-1}$ directly for every test, including
+the two quintic Grams formed from shifted cubic Grams. The traces
+for the latter are less than $5949$ and $5351$, respectively.
+The square root of each trace bounds the operator norm of a left
+inverse. The second program uses no numerical proposal or source
+routines from the first one.
+
+\paragraph{Discovery.}
+The input was found by optimizing complex Gram factors near the
+intersection of the two rank-eight strata. The search used
+conditioning of the quintic tests on both sides as an objective.
+The search trajectory has no role in the assertions. Reproduction
+requires only the supplied dyadic input and either checker, together
+with the analytic steps of this paper.
+
+\subsection{A real solution}
+Use the same two programs with the option \texttt{-{}-real} on the
+second input \texttt{real.json}, whose SHA-256 digest is
+\begin{center}\footnotesize\ttfamily
+b0b51ef124467a99ad3b8fdede40c826ed2bf03a5d94be10a9f3046ba8f1548a
+\end{center}
+All the same strict estimates hold. The two traces for the quintic
+tests are below $7828$ and $7341$. Here $X_0,Y_0$ have real entries.
+The product pairs are closed under simultaneous conjugation, with
+eight fixed indices and 24 two-cycles. Let conjugation act on the
+variables by conjugating $X,Y$ and permuting $t$ by this involution.
+On the target of \eqref{eq:aug} conjugation negates the imaginary
+coordinates and fixes the rest. Both actions are orthogonal.
+The map and its differential at the fixed center intertwine them.
+So does the minimum-norm right inverse of that differential, by
+uniqueness of the minimum-norm solution. Starting from zero, all
+corrections and the limit are fixed. The two Gram factors are real.
+The rank exclusions continue to hold over $\C$.
+
+At the resulting solution the derivative restricted to the fixed
+spaces is onto, by averaging preimages. The real fixed domain has
+dimension $2\cdot8\cdot24+8+24=416$ and the real symmetric target
+has dimension $300$. The same two-sign argument and smooth local
+sections as before apply. Subtract the dimensions of two orthogonal
+groups and the trace to get $416-300-2\cdot28-1=59$. Real entries
+are distinct from the symmetry condition considered next.

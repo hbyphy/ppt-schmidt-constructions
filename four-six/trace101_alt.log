@@ -1,0 +1,4 @@
+Prime 11 kernel dimensions from degree 3 [65, 45, 9, 1, 0]
+Prime 101 kernel dimensions from degree 3 [65, 45, 9, 1, 0]
+Inverse Jacobian squared Frobenius norm [11274.11711206803 +/- 3.21e-12]
+Frame residual and all pivot enclosures PASS

@@ -1,0 +1,91 @@
+\section{Nine integer columns on five levels}\label{sec:table}
+Here is a second proof of \cref{th:five}. It specifies the operator
+without any limiting parameters and certifies a shortest possible
+rank-three ensemble. Each line of the following table gives a
+$5\times5$ matrix $Z_i$. The five words are its rows. The symbols
+\texttt{+}, \texttt{-}, \texttt{0}, \texttt{2} mean $1,-1,0,2$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\hline
+\texttt{+0000}&\texttt{00-00}&\texttt{-000-}&\texttt{000+0}&\texttt{0+000}\\
+\texttt{0+000}&\texttt{0+-{}-0}&\texttt{00000}&\texttt{0-+0-}&\texttt{+-02-}\\
+\texttt{00+00}&\texttt{-{}-000}&\texttt{00-00}&\texttt{0+-+0}&\texttt{00220}\\
+\texttt{000+0}&\texttt{0-000}&\texttt{00000}&\texttt{+0+-{}-}&\texttt{02200}\\
+\texttt{0000+}&\texttt{0000-}&\texttt{-0000}&\texttt{0-0-+}&\texttt{0-00-}\\
+\texttt{00000}&\texttt{++-00}&\texttt{0000+}&\texttt{-0+++}&\texttt{+20+0}\\
+\texttt{00000}&\texttt{0++0+}&\texttt{0+000}&\texttt{+0000}&\texttt{0-020}\\
+\texttt{00000}&\texttt{0+-+0}&\texttt{0+-+0}&\texttt{0-0-0}&\texttt{02-0+}\\
+\texttt{00000}&\texttt{00000}&\texttt{00-00}&\texttt{0000-}&\texttt{0-{}-{}-{}-}\\
+\hline
+\end{tabular}
+\end{center}
+Put $R=\sum_{i=0}^8\proj{Z_i}$. Direct summation gives
+$\tr R=101$ and \eqref{eq:w2}, so $R/101$ is a PPT state invariant
+under partial transpose. The table was found by collecting the
+physical rows into five matrices $M_i$ of size $9\times5$.
+The conditions $M_i\T M_j=M_j\T M_i$ are linear in the next
+matrix when the preceding choices are fixed.
+
+\paragraph{Minimum rank over the complex numbers.}
+Let $Z(s)=\sum_i s_iZ_i$. First take the homogeneous ideal $I$
+of its 100 order-three minors over $\mathbb F_5$. The dimensions of
+the annihilators $K_d$ of $I_d$ in the dual of the degree-$d$
+polynomials are
+\[
+\begin{array}{c|rrrr}
+d&4&5&6&7\\\hline
+\dim K_d&45&9&1&0 .
+\end{array}
+\]
+Here are the finite operations to reproduce the test.
+Take the right kernel of the $900\times495$ coefficient matrix
+of variable multiples of the minors. Given a basis of $K_d$,
+write the nine slices $p\mapsto L(s_i p)$ of an unknown functional
+$L$ in that basis. For each degree-$(d+1)$ monomial equate the
+values from all possible first variables. The kernel of these
+equations gives $K_{d+1}$, since the equalities are precisely
+well-definedness and $I_{d+1}=\sum_i s_i I_d$. Ordinary elimination
+suffices. The final zero says that the matrix of all multiples in
+degree seven has full column rank modulo five. A maximal minor
+survives over $\C$, so at a complex common zero every seventh-degree
+monomial must vanish. This proves injectivity of $s\mapsto Z(s)$,
+$\rank R=9$ and $d(R)\ge3$.
+
+\paragraph{An orthogonal change of the nine columns.}
+For a real matrix $Y$ of order nine impose 81 polynomial equations
+$F(Y)=0$. Take the 45 upper entries of $Y\T Y-I$. For each row $Y_i$
+of $Y$ choose a three-square pivot of $Z(Y_i)$ as in the file
+\texttt{trace101.json}. Take the four determinants obtained by
+adjoining one remaining row and column to this pivot. At the center
+$Y_0$ given by the array \texttt{frame} divided by $2^{90}$, the
+finite bounds are
+\[
+ \|Y_0\|_\Fr<4,\qquad
+ |\det(\text{pivot})|>1/4,\quad
+ \|F(Y_0)\|<2^{-60},\quad
+ \|J^{-1}\|_{\op}<256,\quad J=DF(Y_0).
+\]
+The program \texttt{trace101.py} checks all the bounds by integer
+arithmetic. For the last one, a proposed $B$ of denominator $2^{36}$
+satisfies $\|B\|_\Fr<128$ and $\|JB-I\|_\Fr<1/2$.
+The independent \texttt{trace101\_alt.py} verifies the polynomial
+test also modulo 11 and 101, and encloses the inverse by ball arithmetic.
+
+On the ball of radius $r=2^{-42}$ we have $\|Z\|_{\op}\le\sqrt{101}<11$
+as a map into the Frobenius space, so $\|Z(Y_i)\|_\Fr<55$. Each
+second derivative of a four-square determinant on two unit directions
+is bounded by $12\cdot11^2\cdot55^2$ by multilinearity and Hadamard's
+inequality. For the vector of 36 determinants multiply by six and
+add two for the Gram map. The resulting bound on the Lipschitz
+constant of $DF$ is below $2^{25}$. The map
+\[
+             h\longmapsto-J^{-1}\big(F(Y_0+h)-Jh\big)
+\]
+preserves this ball and contracts since
+$256(2^{-60}+2^{25}r^2)<r$ and $256\cdot2^{25}r<1$.
+At its fixed point the pivots remain nonsingular because their
+determinants move by at most $3\cdot11\cdot55^2 r<1/8$.
+The four equations per pivot set its Schur complement to zero.
+Thus every resulting column has rank three. Orthogonality preserves
+the Gram sum. This gives $\SN(R)=3$ with exactly nine summands,
+which is minimal by the operator rank.

@@ -1,0 +1,6 @@
+python-flint 0.9.0 precision 192
+real X inverse Gram trace [96732.2857665767 +/- 1.38e-11]
+real Y inverse Gram trace [93308.6639767277 +/- 4.04e-11]
+example X inverse Gram trace [92784.5258402738 +/- 4.02e-11]
+example Y inverse Gram trace [133628.546136217 +/- 2.28e-10]
+Independent four-by-six frame checks PASS.

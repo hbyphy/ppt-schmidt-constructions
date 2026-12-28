@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.key
+*.lic
+*.pem
+*.p12
+**/tmp/
+*.synctex.gz
+*.swp
+*.bak
+.ipynb_checkpoints/

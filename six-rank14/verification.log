@@ -1,0 +1,12 @@
+trace numerator 270002754956502214 normalized trace 1
+positive pivots and zero remainders, ranks 14 36
+det(PT numerator) = 377422049187006386469918587770442349125500243389205726381760623729579738533301489232844190492141275693892605677843200750522277656061478888258085041078106366828974724833408350483172943424930060282349586486816406250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+linear support equations on all 36 columns: PASS
+squared norms for z, c, g: 82 1 59464/9
+Cauchy-Schwarz gap 1052/9
+SN >= 4 by the two nested rank implications in PROOF.md
+SN <= 4 from 23 positive terms, ranks [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 2, 4, 2, 1, 2, 1, 1, 2, 1]
+PT atoms of Schmidt rank <= 2: 642 plus a scaled DD remainder
+minimum relative row slack exceeds 135151/10000000000
+SN of the partial transpose is 2 by entanglement of the original
+PASS. PPT, birank (14,36), Schmidt numbers exactly (4,2).

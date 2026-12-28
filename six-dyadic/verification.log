@@ -1,0 +1,14 @@
+Trace 131072 rank 14 by 14 independent columns and positive covariance
+Entries -5 49152 nonzero 172
+Transpose comparison matrix times d
+3547 440 3 17 5 5
+490 12203 52 40 8 11
+135 1 10 2 2 5
+40 11 2 3 1 30
+10 3 2 1 3253 1211
+20 3 5 30 1211 3319
+Strict diagonal dominance PASS. Rank 36 and transposed Schmidt number two.
+Witness expectation on numerator -1/2, on normalized state -1/262144
+Residual weights with denominator 1024 [('t', 50327552), ('u', 2539520), ('f', 507904), ('g', 15360), ('v', 16384000), ('a', 21504), ('i', 81920), ('d', 15360), ('e', 192000), ('j', 5115904), ('l', 2534400), ('r', 50291648)]
+Upper ensemble 32 columns. All 1152 order-five minors vanish.
+Full complex covariance verified over the eighth cyclotomic field.

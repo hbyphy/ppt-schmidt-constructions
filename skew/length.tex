@@ -1,0 +1,146 @@
+\section{Optimal ensemble lengths in a neighborhood}\label{sec:length}
+Let $\ell_k(R)$ be the least number of terms $P_X$ with $\rank X\le k$
+summing to $R$, with value $+\infty$ outside $\Co_k$. For $k=1$
+this is the length studied, for example, in \cite{Length}. An
+ensemble must have at least $\rank R$ terms. We show that the
+preceding three examples attain this lower bound, and that this
+persists for nearby states of any rank.
+
+\begin{theorem}\label{th:length}
+Let $\rho$ be any of the three rational six-level states just
+constructed. Every positive semidefinite $R$ sufficiently close
+to $\rho$ satisfies
+\[
+ R^\Gamma\succ0,\qquad
+ (\SN(R),\SN(R^\Gamma))=(4,2),\qquad
+ \ell_4(R)=\rank R.
+\]
+The columns in a shortest ensemble can all have Schmidt rank four,
+and can be chosen real when $R$ is real.
+\end{theorem}
+
+\begin{lemma}\label{lem:regular}
+Write $Y=[y_1,\ldots,y_s]$ for an independent ensemble of kets
+of matrix rank $k$ in $m$ by $n$. Write $N_i$ for the quotient by
+the tangent space to the rank-$k$ stratum at $y_i$. Suppose the map
+\begin{equation}\label{eq:action}
+ \mathfrak u(s)\longrightarrow\bigoplus_i N_i,\qquad
+ H\longmapsto\big([YH]_i\bmod T_{y_i}\big)_{i=1}^s
+\end{equation}
+is onto over the reals. Here $\mathfrak u(s)$ is the skew-Hermitian
+space and brackets select columns.
+Every positive semidefinite $R$ close enough to $YY^*$ has an
+ensemble of $\rank R$ kets of matrix rank exactly $k$.
+For real $Y$ there is a real version on real inputs.
+\end{lemma}
+\begin{proof}
+Choose one nonsingular $k$-row minor in each ket. Adjoining a
+row and a column in every possible way gives local defining
+equations, since the resulting determinants form the Schur
+complement times the pivot determinant. Their differentials
+identify $N_i$ with $\C^c$ for $c=(m-k)(n-k)$. By the implicit
+function theorem applied to these equations on $B\exp H$, any
+factor $B$ near $Y$ can be rotated into this stratum columnwise.
+For real inputs one can restrict to the fixed spaces by averaging
+the derivative preimages over conjugation.
+
+For $s\le t\le mn$, replace the first ket by $L=t-s+1$ copies
+of $y_1/\sqrt{L}$. The factor $Y_t$ thus obtained has the same
+Gram operator. All copy normal quotients are identical. In the
+copy coordinates split off the normalized constant direction
+and take a real orthonormal basis of its complement. On the
+constant direction together with the last $s-1$ coordinates we
+have the old action, giving the collective output and all other
+columns. For each basis difference $d$ the new factor kills $d$.
+A skew-Hermitian rotation mixing $d$ with the last $s-1$ coordinates
+can therefore put any complex combination of $y_2,\ldots,y_s$
+in this difference component without affecting other components.
+The reverse term vanishes. These combinations cover $N_1$ by
+\cref{eq:action}, since $y_1$ itself is tangent.
+Thus the derivative is still onto, even at the deficient factor
+$Y_t$.
+
+A violating sequence tending to $YY^*$ would have a subsequence
+of fixed rank $t\ge s$. Its $t$-column factors are bounded, so a
+further subsequence converges. Factors with the same Gram operator
+are related by a right unitary, also when deficient. A fixed
+rotation therefore makes the limit $Y_t$, contradicting the
+implicit function argument there.
+\end{proof}
+
+The $s$ phases in the kernel of \cref{eq:action} give the necessary
+inequality $s^2-s\ge2cs$, or $s\ge2c+1$. If it fails, even without
+regularity the locus of length $s$ has empty interior among rank-$s$
+operators. The semialgebraic image has real dimension at most
+$2s(mn-c)-s$ after removing phases, while the rank stratum has
+dimension $2mns-s^2$. A companion certificate at $m=n=5$, $k=3$,
+$s=9$ in \texttt{length/} attains this threshold.
+
+\begin{proof}[Proof of \cref{th:length}]
+We give the finite test and all bounds converting its results into
+existence. For each of the original, minimum-rank and small-integer
+examples, let $W$ be its integer numerator. The corresponding
+\texttt{frm} file in \texttt{length/} gives $F,T$ with
+$FTF\T=c_0 W$, with $c_0=2,1,25$ respectively. The number $s$
+of columns is $\rank W$, so $F$ is injective and $T\succ0$.
+For conditioning use
+\[
+ A=2^{-a}(D_{\rm loc}\otimes D_{\rm loc}) F D,\quad
+ V=D^{-1}TD^{-1},\quad D=\diag(2^{p_i}),\quad
+ D_{\rm loc}=\diag(2^{-g_i}),
+\]
+where $a,p,g$ are the supplied exponent, column and local lists.
+Local invertible scalings preserve rank strata and their tangent
+spaces. It suffices to split $AVA^*$.
+
+For a real square unknown $Z$ of size $s$ let $\Phi$ consist of
+the four bordered order-five minors for each column of $AZ\T$,
+and the upper triangle of $Z\T Z-V$. To check the complex derivative
+use $Z^*Z-V$ with real diagonal and complex strict upper triangle.
+At a real center the derivative separates into two blocks.
+Both use the same minor gradients. The real block uses the upper
+triangle of $Z\T H+H\T Z$, the imaginary block the strict upper
+triangle of $Z\T H-H\T Z$. If both are onto at a solution, the
+minor map is onto on the kernel of the Gram derivative. Since $Z$
+is invertible, this kernel consists of $HZ$ with $H$ skew-Hermitian.
+Transposing gives \cref{eq:action} for $Y=AZ\T$.
+
+At each dyadic center $Z_0$, the integer checker proves
+\begin{align*}
+ \|A\|_{\HS}&<2,\quad \|Z_0\|_{\HS}<6,\quad
+ |\det(\text{each pivot})|>2^{-26},\\
+ \|\Phi(Z_0)\|&<2^{-235},\qquad JJ\T\succ 2^{-202}I
+ \quad\text{for both derivative blocks }J.
+\end{align*}
+For the last comparison multiply the difference by $2^{352}$,
+round down each entry symmetrically and subtract the matrix size
+times the identity. The result is a lower bound in Loewner order.
+Eliminate the first diagonal element after checking its positivity,
+again rounding the Schur complement down with this correction.
+All pivots are positive. The sizes of the two blocks are $161$ by
+$196$ and $147$ by $196$ for $s=14$, and $110$ by $121$ and $99$
+by $121$ for $s=11$.
+
+On the ball of radius $r=2^{-130}$ each ket has norm below $14$.
+Hadamard's inequality with two differentiated columns gives a
+derivative Lipschitz bound
+$8\cdot20\cdot2^2\cdot14^3+2<2^{24}$, using at most $56$ minors
+and the quadratic Gram term. For the real derivative $J_0$ at
+the center use its least-norm right inverse $K$. The map
+\[
+ h\longmapsto -K\big(\Phi(Z_0+h)-J_0 h\big)
+\]
+is a contraction of that closed ball by
+$2^{101}(2^{-235}+2^{24}r^2)<r$ and $2^{101+24}r<1$.
+Both derivative blocks remain onto and the pivot changes are
+at most $4\cdot2\cdot14^3r<2^{-27}$. The exact fixed point thus
+gives the required regular ensemble.
+
+Apply \cref{lem:regular} and closedness of $\Co_3$ for the first
+Schmidt number. The transpose proofs used strict diagonal dominance
+after scaling and, where applicable, subtraction of fixed terms
+in $\Co_2$. The same strict inequalities persist for complex
+perturbations, with the phases of each off-diagonal pair incorporated
+in its two-coordinate ket. Hence the transpose remains positive
+definite and in $\Co_2$. Separability is excluded by the first side.
+\end{proof}
